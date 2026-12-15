@@ -1,0 +1,52 @@
+{
+  "id": "xujing-deepseek-v3-static",
+  "displayName": "XuJing DeepSeek V3 (Positive Style + Prefix Cache)",
+  "modelFamily": "DeepSeek V3 / V3.1 / Chat",
+  "summary": "正向文风密度 + 严守前缀缓存：全部静态规则锁死在顶部 system[0]，实测温度 0.95-0.98 兼顾灵气与零病句。",
+  "sampling": {
+    "temperature": 0.95,
+    "top_p": 0.94,
+    "frequency_penalty": 0.12,
+    "presence_penalty": 0.15,
+    "max_tokens": 1200,
+    "regenerate_note": "官方 DeepSeek 实测温度 >=1.20 易在长对话出现病句；建议控制在 0.95-1.02 之间。"
+  },
+  "modules": [
+    {
+      "identifier": "xujing_general_core",
+      "name": "【叙境】通用核心演绎规则",
+      "file": "modules/01-core-contract-general.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_positive_style",
+      "name": "【叙境】正向文风密度与去 AI 味",
+      "file": "modules/04-positive-style-density.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_persona_fidelity",
+      "name": "【叙境】人设优先层（稳态前缀版）",
+      "file": "modules/03-persona-fidelity.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_anti_repeat",
+      "name": "【叙境】历史参照型防复读",
+      "file": "modules/05-anti-repeat-history.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    }
+  ]
+}

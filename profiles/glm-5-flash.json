@@ -1,0 +1,52 @@
+{
+  "id": "xujing-glm-5-flash-static",
+  "displayName": "XuJing GLM 5.x Flash (Anti-Slop + Stable Temp)",
+  "modelFamily": "GLM-5 / GLM-4-Plus / Flash",
+  "summary": "针对 GLM 压制碎句与破折号惯性，严控温度在 0.82 避免英文渗漏，全正向指令提升服从度。",
+  "sampling": {
+    "temperature": 0.82,
+    "top_p": 0.92,
+    "frequency_penalty": 0.12,
+    "presence_penalty": 0.2,
+    "max_tokens": 1200,
+    "regenerate_note": "GLM 线路温度超过 0.88 容易出现中英混杂或标点失控，建议保持在 0.80-0.86。"
+  },
+  "modules": [
+    {
+      "identifier": "xujing_general_core",
+      "name": "【叙境】通用核心演绎规则",
+      "file": "modules/01-core-contract-general.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_positive_style",
+      "name": "【叙境】正向文风密度与去 AI 味",
+      "file": "modules/04-positive-style-density.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_persona_fidelity",
+      "name": "【叙境】人设优先层",
+      "file": "modules/03-persona-fidelity.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_anti_repeat",
+      "name": "【叙境】历史参照型防复读",
+      "file": "modules/05-anti-repeat-history.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    }
+  ]
+}

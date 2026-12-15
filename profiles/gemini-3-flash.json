@@ -1,0 +1,52 @@
+{
+  "id": "xujing-gemini-3-flash-static",
+  "displayName": "XuJing Gemini 3 Flash (Persona-First Static)",
+  "modelFamily": "Gemini 3 Flash / Gemini 2.5+",
+  "summary": "做减法版：剔除压制 Gemini 自然节奏的负面清单，以短契约 + 人设优先层 + 历史参照防复读为核心。",
+  "sampling": {
+    "temperature": 0.95,
+    "top_p": 0.94,
+    "frequency_penalty": 0.15,
+    "presence_penalty": 0.1,
+    "max_tokens": 1200,
+    "regenerate_note": "若通道不支持 penalty，重生成时建议将 temperature 临时调至 1.15-1.20 并更换随机 seed 打破同路径复读。"
+  },
+  "modules": [
+    {
+      "identifier": "xujing_gemini_core",
+      "name": "【叙境】Gemini 精简演绎短契约",
+      "file": "modules/02-core-contract-gemini.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_anti_repeat",
+      "name": "【叙境】历史参照型防复读",
+      "file": "modules/05-anti-repeat-history.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_persona_fidelity",
+      "name": "【叙境】人设优先层（角色卡 > 规则）",
+      "file": "modules/03-persona-fidelity.md",
+      "role": "system",
+      "enabled": true,
+      "injection_position": 1,
+      "injection_depth": 1
+    },
+    {
+      "identifier": "xujing_style_optional",
+      "name": "【叙境】正向文风密度（Gemini 默认关闭，按需勾选）",
+      "file": "modules/04-positive-style-density.md",
+      "role": "system",
+      "enabled": false,
+      "injection_position": 0,
+      "injection_depth": 4
+    }
+  ]
+}
