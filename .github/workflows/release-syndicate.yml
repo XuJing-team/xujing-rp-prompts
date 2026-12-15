@@ -35,8 +35,17 @@ jobs:
           npm test
           npm run verify
 
+      - name: Check configured secrets
+        id: cfg
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -n "$HF_TOKEN" ]; then echo "has_hf=true" >> "$GITHUB_OUTPUT"; else echo "has_hf=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$DISCORD_WEBHOOK_URL" ]; then echo "has_discord=true" >> "$GITHUB_OUTPUT"; else echo "has_discord=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Sync hf-mirror/ to Hugging Face Dataset (official hub-sync)
-        if: ${{ secrets.HF_TOKEN != '' }}
+        if: steps.cfg.outputs.has_hf == 'true'
         uses: huggingface/hub-sync@v0.3.0
         with:
           github_repo_id: ${{ github.repository }}
@@ -47,7 +56,7 @@ jobs:
           delete_removed: true
 
       - name: Publish Release Embed to Discord Official Updates Channel
-        if: ${{ success() && secrets.DISCORD_WEBHOOK_URL != '' }}
+        if: success() && steps.cfg.outputs.has_discord == 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TAG_NAME: ${{ github.event.release.tag_name || inputs.release_tag || 'latest' }}
@@ -57,7 +66,7 @@ jobs:
         run: |
           TRUNCATED_BODY=$(printf '%s' "$RELEASE_BODY" | head -c 3600)
           PAYLOAD=$(jq -n \
-            --arg content "📢 **叙境（XuJing）新版本动态已同步：`${TAG_NAME}`**" \
+            --arg content "📢 **叙境（XuJing）新版本动态已同步：\`${TAG_NAME}\`**" \
             --arg title "${RELEASE_NAME}" \
             --arg desc "${TRUNCATED_BODY}" \
             --arg r_url "${RELEASE_URL}" \
@@ -79,7 +88,7 @@ jobs:
           curl -fsSL -H "Content-Type: application/json" -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
 
       - name: Notify Discord on Sync Failure
-        if: ${{ failure() && secrets.DISCORD_WEBHOOK_URL != '' }}
+        if: failure() && steps.cfg.outputs.has_discord == 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
