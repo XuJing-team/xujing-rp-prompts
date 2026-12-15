@@ -11,6 +11,8 @@
 <p align="center">
   <b>Production-Validated Multi-Model Roleplay Prompt Architecture · Prefix-Cache Spec · Evaluation Suite · Official XuJing Devlogs</b><br />
   <a href="https://xujing.org/">叙境官方平台 XuJing.org</a> ·
+  <a href="https://discord.gg/cWTyj5PK2">Discord 官方社区</a> ·
+  <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face 评测集</a> ·
   <a href="./UPDATES.md">官方版本与工程动态 (v4.8.6)</a> ·
   <a href="./docs/model-quirks.md">跨模型调优白皮书</a> ·
   <a href="./modules/06-prefix-cache-layout.md">前缀缓存架构规范</a>
