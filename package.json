@@ -1,0 +1,14 @@
+{
+  "name": "xujing-rp-prompts",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "XuJing (叙境) open-source multi-model roleplay static prompt presets, prefix-cache layout guides, quality evaluators, and product engineering updates.",
+  "homepage": "https://xujing.org/",
+  "scripts": {
+    "build:presets": "node scripts/build-st-presets.mjs",
+    "eval:sample": "node eval/check-reply.mjs --sample",
+    "test": "node eval/check-reply.test.mjs"
+  },
+  "license": "MIT"
+}
