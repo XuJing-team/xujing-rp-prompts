@@ -1,0 +1,96 @@
+name: Release Syndicate (Hugging Face + Discord)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag name to announce (defaults to latest release)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  syndicate:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || (github.event.release.draft == false && github.event.release.prerelease == false)
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify presets, tests & hf-mirror integrity before fan-out
+        run: |
+          npm run build:presets
+          npm run build:mirror
+          npm test
+          npm run verify
+
+      - name: Sync hf-mirror/ to Hugging Face Dataset (official hub-sync)
+        if: ${{ secrets.HF_TOKEN != '' }}
+        uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: "xujing-team/xujing-rp-benchmark-presets"
+          hf_token: ${{ secrets.HF_TOKEN }}
+          repo_type: "dataset"
+          subdirectory: "hf-mirror"
+          delete_removed: true
+
+      - name: Publish Release Embed to Discord Official Updates Channel
+        if: ${{ success() && secrets.DISCORD_WEBHOOK_URL != '' }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TAG_NAME: ${{ github.event.release.tag_name || inputs.release_tag || 'latest' }}
+          RELEASE_NAME: ${{ github.event.release.name || '叙境官方版本与开源预设同步' }}
+          RELEASE_URL: ${{ github.event.release.html_url || 'https://github.com/XuJing-team/xujing-rp-prompts/releases' }}
+          RELEASE_BODY: ${{ github.event.release.body || '叙境最新工程动态与开源多模型角色扮演预设已同步更新至 GitHub 与 Hugging Face。' }}
+        run: |
+          TRUNCATED_BODY=$(printf '%s' "$RELEASE_BODY" | head -c 3600)
+          PAYLOAD=$(jq -n \
+            --arg content "📢 **叙境（XuJing）新版本动态已同步：`${TAG_NAME}`**" \
+            --arg title "${RELEASE_NAME}" \
+            --arg desc "${TRUNCATED_BODY}" \
+            --arg r_url "${RELEASE_URL}" \
+            '{
+              content: $content,
+              embeds: [{
+                title: $title,
+                url: $r_url,
+                description: $desc,
+                color: 16037062,
+                fields: [
+                  { name: "GitHub Release", value: ("[查看发布页](" + $r_url + ")"), inline: true },
+                  { name: "Hugging Face", value: "[在线评测集](https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets)", inline: true },
+                  { name: "叙境官网", value: "[xujing.org](https://xujing.org/)", inline: true }
+                ],
+                footer: { text: "XuJing-team · 自动同步自 GitHub Release" }
+              }]
+            }')
+          curl -fsSL -H "Content-Type: application/json" -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
+
+      - name: Notify Discord on Sync Failure
+        if: ${{ failure() && secrets.DISCORD_WEBHOOK_URL != '' }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          PAYLOAD=$(jq -n \
+            --arg desc "Release 同步工作流执行失败，请检查 Actions 日志：${RUN_URL}" \
+            '{
+              embeds: [{
+                title: "⚠️ 叙境社区同步工作流异常",
+                description: $desc,
+                color: 15158332
+              }]
+            }')
+          curl -fsSL -H "Content-Type: application/json" -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
