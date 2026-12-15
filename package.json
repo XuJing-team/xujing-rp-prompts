@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "XuJing (叙境) open-source multi-model roleplay static prompt presets, prefix-cache layout guides, quality evaluators, and product engineering updates.",
+  "description": "XuJing (叙境) official engineering devlogs and open-source multi-model roleplay prompt architecture, prefix-cache specs, and quality evaluators.",
   "homepage": "https://xujing.org/",
   "scripts": {
     "build:presets": "node scripts/build-st-presets.mjs",
+    "build:mirror": "node scripts/build-hf-mirror.mjs",
+    "verify": "node scripts/verify-repo.mjs",
     "eval:sample": "node eval/check-reply.mjs --sample",
-    "test": "node eval/check-reply.test.mjs"
+    "test": "node --test eval/check-reply.test.mjs"
   },
   "license": "MIT"
 }
