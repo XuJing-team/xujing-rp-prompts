@@ -67,7 +67,7 @@ function buildSillyTavernPreset(profile) {
     top_p: profile.sampling.top_p,
     frequency_penalty: profile.sampling.frequency_penalty,
     presence_penalty: profile.sampling.presence_penalty,
-    openai_max_context: 32000,
+    openai_max_context: 128000,
     openai_max_tokens: profile.sampling.max_tokens,
     stream_openai: true,
     squash_system_messages: true,
