@@ -8,8 +8,9 @@
     "top_p": 0.94,
     "frequency_penalty": 0.12,
     "presence_penalty": 0.15,
-    "max_tokens": 8192,
-    "regenerate_note": "官方 DeepSeek 实测温度 >=1.20 易在长对话出现病句；建议控制在 0.95-1.02 之间。"
+    "max_context": 128000,
+    "max_tokens": 16384,
+    "regenerate_note": "官方 DeepSeek 实测温度 >=1.20 易在长对话出现病句；建议控制在 0.95-1.02 之间。默认已放开 128k 上下文与 16384 输出上限，可按自身 API 限额与长剧情需求自由调节。"
   },
   "modules": [
     {
@@ -45,6 +46,15 @@
       "file": "modules/05-anti-repeat-history.md",
       "role": "system",
       "enabled": true,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_diegetic_anchor",
+      "name": "【叙境】零粉红大象防出戏校准（按需勾选）",
+      "file": "modules/08-diegetic-immersion-anchor.md",
+      "role": "system",
+      "enabled": false,
       "injection_position": 0,
       "injection_depth": 4
     }

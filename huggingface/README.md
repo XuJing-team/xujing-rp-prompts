@@ -13,6 +13,7 @@ tags:
 - gemini
 - deepseek
 - glm
+- grok
 task_categories:
 - text-generation
 size_categories:
@@ -28,7 +29,7 @@ configs:
 
 由 **[叙境（XuJing · https://xujing.org/）](https://xujing.org/)** 官方工程团队发起并维护，致力于推动多模型中文角色扮演体验的标准化评测与社区共建。
 
-本仓库同步开放叙境团队的**中文多轮 OOC 合成评测基准集（Benchmark Cards）**、**分模型 SillyTavern 提示词预设**（Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash）、**零依赖自动化质检脚本**以及**叙境官方前沿工程演进动态**。
+本仓库同步开放叙境团队的**中文多轮 OOC 合成评测基准集（Benchmark Cards）**、**四模型 SillyTavern 提示词预设**（Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x）、**零依赖自动化质检脚本**以及**叙境官方前沿工程演进动态**。
 
 ## 资产一览
 
@@ -39,9 +40,9 @@ configs:
    - 防复读长对话压测（检验是否反复重写已出场外貌特征与旧台词）
    - 括号动作与导演指令承接（检验是否把旁白误当口头话顶嘴）
    - 争执不甩锅底线（检验角色自身失约后是否保持公正与底色）
-2. **`presets/*.json`**：针对 Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash 精细化调优的 3 套 SillyTavern 开箱即用预设。
+2. **`presets/*.json`**：针对 **Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x** 精细化调优的 4 套 SillyTavern 开箱即用预设（`v1.1.0` 已面向长剧情默认放开 `128k–200k` 上下文与 `16,384` 输出上限，并兼容状态栏/自定义标签，可自由按需调节）。
 3. **`check-reply.mjs`**：零外部依赖的中文 RP 回复质检脚本，支持检测高频 AI 模板词、被动抛球收尾与近轮复读率。
-4. **`UPDATES.md`**：叙境官方版本与工程动态专栏（最新 **v4.8.6 · 2026-12-15**：全档位微信式情绪听感语音交互、超时空衣橱与自主穿搭、消息结构化引用、SSE 防卡死加固与多模型提示词调优）。
+4. **`UPDATES.md`**：叙境官方版本与工程动态专栏（最新 **`v1.1.0` · 2026-12-17**：新增 Grok 4.x 零粉红大象预设、脏开场白清洗工具、大窗口默认配置与长期记忆分层衰减工程动态）。
 
 ## 相关链接
 

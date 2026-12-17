@@ -52,6 +52,7 @@ function verifyMirror(dir) {
     "presets/xujing-gemini-3-flash-static.json",
     "presets/xujing-deepseek-v3-static.json",
     "presets/xujing-glm-5-flash-static.json",
+    "presets/xujing-grok-4-static.json",
   ];
   const errors = [];
   for (const rel of required) {

@@ -1,6 +1,6 @@
 {
   "name": "xujing-rp-prompts",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
   "description": "XuJing (叙境) official engineering devlogs and open-source multi-model roleplay prompt architecture, prefix-cache specs, and quality evaluators.",
@@ -10,7 +10,8 @@
     "build:mirror": "node scripts/build-hf-mirror.mjs",
     "verify": "node scripts/verify-repo.mjs",
     "eval:sample": "node eval/check-reply.mjs --sample",
-    "test": "node --test eval/check-reply.test.mjs"
+    "sanitize:sample": "node scripts/sanitize-greeting.mjs --sample",
+    "test": "node --test eval/check-reply.test.mjs scripts/sanitize-greeting.test.mjs"
   },
   "license": "MIT"
 }
