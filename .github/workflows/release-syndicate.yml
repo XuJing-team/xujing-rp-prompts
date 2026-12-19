@@ -1,4 +1,4 @@
-name: Release Syndicate (Hugging Face + Discord)
+name: Release Syndicate (Hugging Face + Discord + Buffer Social)
 
 on:
   release:
@@ -7,6 +7,24 @@ on:
     inputs:
       release_tag:
         description: "Tag name to announce (defaults to latest release)"
+        required: false
+        type: string
+      buffer_mode:
+        description: "Buffer delivery mode: draft | queue | now"
+        required: false
+        default: "queue"
+        type: choice
+        options:
+          - queue
+          - draft
+          - now
+      buffer_channels:
+        description: "Comma-separated Buffer services (e.g. instagram,threads,twitter)"
+        required: false
+        default: "instagram,threads,twitter"
+        type: string
+      summary_en:
+        description: "Optional short natural-voice English summary for Ins/Threads/X"
         required: false
         type: string
 
@@ -40,9 +58,11 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           if [ -n "$HF_TOKEN" ]; then echo "has_hf=true" >> "$GITHUB_OUTPUT"; else echo "has_hf=false" >> "$GITHUB_OUTPUT"; fi
           if [ -n "$DISCORD_WEBHOOK_URL" ]; then echo "has_discord=true" >> "$GITHUB_OUTPUT"; else echo "has_discord=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$BUFFER_API_KEY" ]; then echo "has_buffer=true" >> "$GITHUB_OUTPUT"; else echo "has_buffer=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Sync hf-mirror/ to Hugging Face Dataset (official hub-sync)
         if: steps.cfg.outputs.has_hf == 'true'
@@ -60,13 +80,13 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TAG_NAME: ${{ github.event.release.tag_name || inputs.release_tag || 'latest' }}
-          RELEASE_NAME: ${{ github.event.release.name || '叙境官方版本与开源预设同步' }}
+          RELEASE_NAME: ${{ github.event.release.name || '叙境 / Loomvale 新版本同步' }}
           RELEASE_URL: ${{ github.event.release.html_url || 'https://github.com/XuJing-team/xujing-rp-prompts/releases' }}
-          RELEASE_BODY: ${{ github.event.release.body || '叙境最新工程动态与开源多模型角色扮演预设已同步更新至 GitHub 与 Hugging Face。' }}
+          RELEASE_BODY: ${{ github.event.release.body || '叙境 / Loomvale 最新版本与开源多模型预设已同步更新。' }}
         run: |
           TRUNCATED_BODY=$(printf '%s' "$RELEASE_BODY" | head -c 3600)
           PAYLOAD=$(jq -n \
-            --arg content "📢 **叙境（XuJing）新版本动态已同步：\`${TAG_NAME}\`**" \
+            --arg content "📢 **叙境 / Loomvale 新版本动态已同步：\`${TAG_NAME}\`**" \
             --arg title "${RELEASE_NAME}" \
             --arg desc "${TRUNCATED_BODY}" \
             --arg r_url "${RELEASE_URL}" \
@@ -80,12 +100,25 @@ jobs:
                 fields: [
                   { name: "GitHub Release", value: ("[查看发布页](" + $r_url + ")"), inline: true },
                   { name: "Hugging Face", value: "[在线评测集](https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets)", inline: true },
-                  { name: "叙境官网", value: "[xujing.org](https://xujing.org/)", inline: true }
+                  { name: "叙境 / Loomvale 官网", value: "[xujing.org](https://xujing.org/)", inline: true }
                 ],
                 footer: { text: "XuJing-team · 自动同步自 GitHub Release" }
               }]
             }')
           curl -fsSL -H "Content-Type: application/json" -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
+
+      - name: Fan out to Instagram, Threads & X via Buffer
+        if: success() && steps.cfg.outputs.has_buffer == 'true'
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag || 'latest' }}
+          RELEASE_NAME: ${{ github.event.release.name || 'Loomvale update' }}
+          RELEASE_URL: ${{ github.event.release.html_url || 'https://github.com/XuJing-team/xujing-rp-prompts/releases' }}
+          RELEASE_SUMMARY_EN: ${{ inputs.summary_en || '' }}
+          BUFFER_DELIVERY_MODE: ${{ inputs.buffer_mode || 'queue' }}
+          BUFFER_CHANNELS: ${{ inputs.buffer_channels || 'instagram,threads,twitter' }}
+        run: node scripts/publish-buffer.mjs
 
       - name: Notify Discord on Sync Failure
         if: failure() && steps.cfg.outputs.has_discord == 'true'
