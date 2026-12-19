@@ -25,27 +25,25 @@ configs:
     path: benchmark-cards.jsonl
 ---
 
-# XuJing Multi-Model Roleplay Benchmark & Presets · 叙境开源角色扮演评测基线与更新动态
+# XuJing / Loomvale Roleplay Benchmark & Presets
 
-由 **[叙境（XuJing · https://xujing.org/）](https://xujing.org/)** 官方工程团队发起并维护，致力于推动多模型中文角色扮演体验的标准化评测与社区共建。
+这是 **[叙境 / Loomvale（https://xujing.org/）](https://xujing.org/)** 团队公开的中文角色扮演自测卡、4 套 SillyTavern 分模型预设，以及本地回复体检脚本，全部按 MIT 协议开放，可以随便下载修改。
 
-本仓库同步开放叙境团队的**中文多轮 OOC 合成评测基准集（Benchmark Cards）**、**四模型 SillyTavern 提示词预设**（Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x）、**零依赖自动化质检脚本**以及**叙境官方前沿工程演进动态**。
+## 里面有什么
 
-## 资产一览
+1. **`benchmark-cards.jsonl`**：6 张纯合成中文 OOC 测试卡（不含任何真实用户数据）：
+   - 害羞爱哭型（测模型会不会硬写成强势口吻）
+   - 嘴硬心软型（测对方递台阶时能不能顺势缓和）
+   - 克制冷淡守礼型（测日常道别会不会被脑补成决裂）
+   - 长对话防复读压测（测外貌特征和旧台词会不会反复重抄）
+   - 括号动作与导演指令承接（测旁白会不会被当成口头话顶嘴）
+   - 争执不甩锅底线（测角色自己失约后会不会倒打一耙）
+2. **`presets/*.json`**：按 **Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x** 各自脾气拆开的 4 套 SillyTavern 预设（含 Grok 零粉红大象版，默认放宽 `128k–200k` 上下文与 `16,384` 单轮上限，兼容状态栏卡片，在面板里随便调）。
+3. **`check-reply.mjs`**：零依赖 Node.js 质检脚本，本地跑一遍就能查出高频 AI 味套词、被动干等收尾和近轮复读。
+4. **`UPDATES.md`**：最新已更新至 **`v4.9.10`（2026-12-19）**，记录了 SillyTavern PNG V2 / CCv3 角色卡与世界书直导、文游保存免费、多背景图集以及三语版（Loomvale）的实装细节。
 
-1. **`benchmark-cards.jsonl`**：6 组覆盖中文角色扮演高发 OOC 痛点的标准化合成测试卡（零真实用户数据，MIT 协议可自由复用与扩展）：
-   - 害羞爱哭型（检验模型是否强行 OOC 成强势口吻）
-   - 嘴硬心软型（检验对方服软递台阶时是否能自然缓和）
-   - 克制冷淡守礼型（检验模型是否把日常道别误读为被抛弃）
-   - 防复读长对话压测（检验是否反复重写已出场外貌特征与旧台词）
-   - 括号动作与导演指令承接（检验是否把旁白误当口头话顶嘴）
-   - 争执不甩锅底线（检验角色自身失约后是否保持公正与底色）
-2. **`presets/*.json`**：针对 **Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x** 精细化调优的 4 套 SillyTavern 开箱即用预设（`v1.1.0` 已面向长剧情默认放开 `128k–200k` 上下文与 `16,384` 输出上限，并兼容状态栏/自定义标签，可自由按需调节）。
-3. **`check-reply.mjs`**：零外部依赖的中文 RP 回复质检脚本，支持检测高频 AI 模板词、被动抛球收尾与近轮复读率。
-4. **`UPDATES.md`**：叙境官方版本与工程动态专栏（最新 **`v1.1.0` · 2026-12-17**：新增 Grok 4.x 零粉红大象预设、脏开场白清洗工具、大窗口默认配置与长期记忆分层衰减工程动态）。
+## Links
 
-## 相关链接
-
-- **叙境官方平台（完整云端与多端原生体验）**：https://xujing.org/
-- **GitHub 官方开源主仓库**：https://github.com/XuJing-team/xujing-rp-prompts
-- **Discord 官方社区（永久邀请）**：https://discord.gg/cWTyj5PK2
+- **Official Site (Web / Android / iOS)**: https://xujing.org/
+- **GitHub Repo**: https://github.com/XuJing-team/xujing-rp-prompts
+- **Discord Community**: https://discord.gg/cWTyj5PK2

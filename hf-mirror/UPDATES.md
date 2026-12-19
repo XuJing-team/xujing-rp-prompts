@@ -1,6 +1,37 @@
-# 叙境（XuJing）官方版本与工程演进动态
+# 叙境 / Loomvale 更新随手记
 
-本专栏持续同步 **[叙境官方平台（https://xujing.org/）](https://xujing.org/)** 的最新产品迭代、架构升级与多模型角色扮演工程实践。
+这里记录 **[叙境 / Loomvale（https://xujing.org/）](https://xujing.org/)** 最近的实打实改动和开源预设笔记。
+
+---
+
+<!-- xujing-release:v4.9.10:start -->
+## 2026-12-19 · v4.9.10（酒馆 PNG V2 / CCv3 角色卡与世界书直导 + 文游保存免费）
+
+这几天主要把大家催得最多的「导入」重做了一遍，Android v4.9.10、iOS TestFlight（Build 498）和网页端都已放上去。
+
+### 1. 统一导入改成 2×2 入口，酒馆卡直接进手机
+- 以前找导入入口总要绕几步，这次直接收成一个单屏 2×2 入口：文游模拟器、角色卡、世界书 JSON、外部聊天分享链接，都在一页里。
+- 角色卡正式支持 **SillyTavern PNG V2 / CCv3**、JSON 和内嵌 JSON 文本，如果卡里自带 `character_book` 内嵌世界书会一并解析进角色里（默认锁定本人私密玩，不担心撞卡）；独立的 Lorebook / 世界书 JSON 也能直接存进「我的世界观库」。
+- 服务端给大文件解析加了并发保护，传几百 KB 的重型卡片不会再把导入页卡住。
+
+### 2. 文游模拟器保存不再扣费
+- 从 v4.9.9 起，保存和修改文游模拟器彻底免费；编译器顺手补齐了地点专属行动和字段开局初始值的提取，App 发现页「文游」Tab 顶上也放了快捷导入按钮。
+
+### 3. 双端小世界点赞修好了
+- 补回了 App 发现页两列小世界卡片、小世界详情页以及网页端独立小世界页面的点赞入口，之前的点赞数都在。
+
+---
+
+### English Summary · Loomvale v4.9.10 (2026-12-19)
+
+- **1-Click SillyTavern Card & Lorebook Import**: Redesigned the Import workspace into a clean 2×2 hub supporting **PNG V2 / CCv3 character cards** (including embedded `character_book` lorebooks), standalone worldbook JSON files, Text RPG simulators, and external chat links—with server-side protection so large cards never stall.
+- **Free Text RPG Simulator Saves**: Saving Text RPG modules is now completely free, with improved parsing for location-specific actions and initial state values.
+- **Worlds Like Actions Fixed**: Restored like interactions across World discovery grids and detail pages on both mobile apps and Web.
+- **Full Trilingual Experience**: Web, Android (`v4.9.10`), and iOS TestFlight (`Build 498`) all support instant switching between Simplified Chinese, Traditional Chinese, and English, with 800+ literary English/Traditional Chinese public characters & Worlds ready to play.
+
+- 官网 / Official Site: https://xujing.org/
+- 开源预设 / Open Presets: https://github.com/XuJing-team/xujing-rp-prompts
+<!-- xujing-release:v4.9.10:end -->
 
 ---
 
