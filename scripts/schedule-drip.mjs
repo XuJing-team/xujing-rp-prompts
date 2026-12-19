@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { auditSocialQueue } from "./check-social-copy.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -144,17 +145,10 @@ async function main() {
     return;
   }
 
-  // Validate link-penalty hygiene & length bounds before sending anything
-  for (const p of posts) {
-    if (p.twitter && p.twitter.length > 280) {
-      throw new Error(`Day ${p.day} twitter copy exceeds 280 chars (${p.twitter.length})`);
-    }
-    if (p.threads && p.threads.length > 500) {
-      throw new Error(`Day ${p.day} threads copy exceeds 500 chars (${p.threads.length})`);
-    }
-    if (/https?:\/\//i.test(p.twitter || "")) {
-      console.warn(`[drip] WARN Day ${p.day} twitter main body contains URL (risk of reach penalty)`);
-    }
+  // Mandatory XuJing Gemini anti-slop + humanizer + link-hygiene gate
+  const auditErrors = auditSocialQueue({ posts });
+  if (auditErrors.length > 0) {
+    throw new Error(`Anti-slop gate failed:\n  - ${auditErrors.join("\n  - ")}`);
   }
 
   if (DRY_RUN) {

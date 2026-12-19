@@ -38,6 +38,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Run XuJing Gemini anti-slop + humanizer copy gate
+        run: node scripts/check-social-copy.mjs
+
       - name: Push platform-native drip campaign to Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
