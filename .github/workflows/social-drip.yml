@@ -1,0 +1,47 @@
+name: Social Drip Queue (X + Instagram + Threads via Buffer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days from content/drip-queue.json (e.g. 0-7 or 0,1,2)"
+        required: true
+        default: "0-7"
+        type: string
+      mode:
+        description: "Delivery mode: draft (review first) | schedule (daily 20:00 EST) | queue"
+        required: true
+        default: "draft"
+        type: choice
+        options:
+          - draft
+          - schedule
+          - queue
+      channels:
+        description: "Target Buffer services"
+        required: false
+        default: "twitter,instagram,threads"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  drip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Push platform-native drip campaign to Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRIP_DAYS: ${{ inputs.days }}
+          DRIP_MODE: ${{ inputs.mode }}
+          DRIP_CHANNELS: ${{ inputs.channels }}
+        run: node scripts/schedule-drip.mjs

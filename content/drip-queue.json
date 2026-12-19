@@ -1,0 +1,93 @@
+{
+  "campaign": "loomvale-launch-drip-v1",
+  "timezone": "America/New_York",
+  "recommendedPostTime": "20:00 EST (09:00 Beijing next day)",
+  "compliancePolicy": "Strictly SFW / PG-13. No external links in X or Threads main body to avoid 2026 reach suppression. Place URLs in X first self-reply and Ins/Threads bio.",
+  "posts": [
+    {
+      "day": 0,
+      "slug": "pinned-intro",
+      "theme": "置顶首帖：介绍叙境（Loomvale）+ 我们开源了什么",
+      "image": "assets/drip-day0-intro.png",
+      "twitter": "Hi, we're Loomvale (叙境) - an interactive fiction & character studio built for long stories that still remember turn 4 on turn 80.\n\nWe also open-sourced our production SillyTavern presets, anti-slop linter & OOC benchmarks under MIT.\n\nLinks in reply.",
+      "twitterSelfReply": "Grab the free MIT presets & benchmarks on GitHub (github.com/XuJing-team/xujing-rp-prompts) or try Loomvale right in your browser with 120 free Coins: https://xujing.org",
+      "threads": "Hey Threads, we're a small indie team building Loomvale (叙境) - a cross-platform interactive fiction & character studio for people who care about actual prose and memory.\n\nWe also open-sourced the exact SillyTavern presets, anti-slop linter, and OOC benchmarks we use in production (100% free under MIT). Over the next 7 days, we'll share one real trick a day from our writing & memory stack.\n\nLink in bio to grab the open-source tools or try Loomvale in your browser.",
+      "instagram": "Meet Loomvale (叙境) - an interactive storytelling & character studio built for long-form worlds that remember the quiet details.\n\nBecause we got tired of AI characters drifting into stiff clichés after 30 messages, we also open-sourced our SillyTavern presets, anti-slop quality checker, and OOC benchmarks for free under MIT.\n\nTry Loomvale right in your browser (120 free Coins, no install) or download the open-source presets via the link in bio (xujing.org).\n\n#Loomvale #InteractiveFiction #Storytelling #IndieDev #CreativeWriting #Worldbuilding"
+    },
+    {
+      "day": 1,
+      "slug": "anti-slop-linter",
+      "theme": "Day 1 挤牙膏：吐槽 AI 油腻翻译腔 + 开源反人机质检脚本",
+      "image": "assets/drip-day1-antislop.png",
+      "twitter": "Every AI roleplay feels fine until turn 25 when every character whispers \"a shiver ran down your spine\" and \"unspoken intensity.\"\n\nWe open-sourced a zero-dependency anti-slop linter + SillyTavern preset to kill those clichés. Which AI line makes you close a tab fastest?",
+      "twitterSelfReply": "The MIT anti-slop checker & presets live here: https://github.com/XuJing-team/xujing-rp-prompts",
+      "threads": "Genuine question for anyone who writes or roleplays with AI: what is the one cliché sentence that instantly ruins immersion for you?\n\nFor us it was \"a shiver ran down your spine\" showing up three times in ten turns. We got annoyed enough to build a lightweight anti-slop linter and open-source our dialogue presets.\n\nDrop your most hated AI phrase below - we're adding community picks to the open-source ruleset.",
+      "instagram": "Same model. Same scene. Completely different voice.\n\nIf you've ever watched a great story derail into \"unspoken intensity\" and \"shivers down your spine\" by turn 25, you know why we built our anti-slop preset.\n\nOur zero-dependency writing linter and SillyTavern presets are open-source (MIT) - or try them pre-tuned inside Loomvale via link in bio.\n\nWhat AI writing cliché drives you crazy the fastest? Tell us below.\n\n#CreativeWriting #InteractiveFiction #Loomvale #WritingTips #Worldbuilding"
+    },
+    {
+      "day": 2,
+      "slug": "character-spotlight",
+      "theme": "Day 2 挤牙膏：高颜值精选英文角色卡种草（视觉吸粉）",
+      "image": "assets/loomvale-ig-showcase.png",
+      "twitter": "Most character apps drown you in low-effort clones with zero voice.\n\nIn Loomvale we hand-adapted 650+ original characters & multi-character Worlds into natural English - keeping Eastern noir mood and distinct cadence, zero stiff translation tone.\n\nDemo link in reply.",
+      "twitterSelfReply": "Meet Shen Yanqing, Lu Nian, and 650+ worlds in browser (120 free Coins on sign-up): https://play.xujing.org",
+      "threads": "One thing we refused to do when taking Loomvale global: run raw machine translation over our character library and call it a day.\n\nA cold forensic examiner and a clingy childhood friend shouldn't sound like the same textbook paragraph. So we spent days adapting character voices and intros by hand for English readers.\n\nIf you love character-driven slow burns, link in bio lets you jump straight in from your browser.",
+      "instagram": "\"You're late. And you brought rain into the evidence room.\"\n\nMeet Shen Yanqing - aloof forensic examiner, sharp observer, and one of 650+ hand-adapted characters waiting inside Loomvale.\n\nFull English / Traditional / Simplified Chinese UI, long-term memory, and instant browser play with 120 complimentary Coins. Tap the link in bio to start your first chapter.\n\n#Loomvale #CharacterDesign #InteractiveFiction #Bookstagram #DarkAcademia #Storytelling"
+    },
+    {
+      "day": 3,
+      "slug": "prefix-cache-95",
+      "theme": "Day 3 挤牙膏：极客干货 95% Prefix Cache 不破缓存省 80% 算力",
+      "image": "assets/drip-day3-cache.png",
+      "twitter": "Quick trick for long AI roleplay on DeepSeek or Gemini:\n\nOne live timestamp or dynamic counter near the top of your system prompt breaks prefix caching on every turn.\n\nFreezing our static prefix and moving volatile state to the tail hit 95.6% cache rate. MIT presets in reply.",
+      "twitterSelfReply": "Full cache-safe SillyTavern JSON presets for DeepSeek V3, Gemini & GLM are MIT open-source: https://github.com/XuJing-team/xujing-rp-prompts",
+      "threads": "Small indie dev win that saved us from burning through server bills:\n\nIn long-form roleplay, one tiny dynamic line near the top of a prompt invalidates the entire prefix cache on every message. Once we locked the static character/world prefix and pushed live state to the bottom, single-session cache hits jumped to 95.6%.\n\nWe packaged the exact SillyTavern presets open-source for anyone self-hosting - link in bio.",
+      "instagram": "Behind the scenes of Loomvale: how we keep 100-turn stories fast and affordable.\n\nBy freezing static character DNA & world rules at the top of the prompt and keeping live dialogue strictly at the tail, our engine holds a 95.6% prefix cache hit rate.\n\nWant the exact DeepSeek / Gemini SillyTavern presets we use? Grab them free on our GitHub via link in bio.\n\n#IndieDev #OpenSource #PromptEngineering #SillyTavern #Loomvale"
+    },
+    {
+      "day": 4,
+      "slug": "artist-gallery",
+      "theme": "Day 4 挤牙膏：独立画师认证画廊（不偷图、支持 1/1 买断）",
+      "image": "assets/loomvale-ig-showcase.png",
+      "twitter": "Unpopular opinion in AI character apps: scraped Pinterest art and blurry recycled avatars kill the magic.\n\nThat's why we built a verified Artist Gallery inside Loomvale where independent illustrators sell original portraits and 1/1 exclusive buyouts directly to storytellers.",
+      "twitterSelfReply": "Explore the Loomvale Artist Gallery & studio on web or mobile: https://xujing.org",
+      "threads": "Something we care deeply about while building Loomvale: original character art shouldn't be an afterthought scraped off image boards.\n\nWe built a dedicated Artist Gallery inside the app where verified independent illustrators list original SFW character portraits (including 1/1 exclusive buyouts) so writers get one-of-a-kind visuals and artists actually get paid.\n\nWould love to hear from illustrators on Threads - what makes a digital art storefront feel fair to you?",
+      "instagram": "Great stories deserve original art, not recycled screenshots.\n\nInside Loomvale's verified Artist Gallery, independent illustrators publish original character portraits and 1/1 exclusive buyouts - giving writers unmistakable visuals while supporting real artists.\n\nExplore the gallery on Web, Android, or iOS TestFlight via link in bio.\n\n#DigitalArt #IndieArtist #CharacterArt #Loomvale #Illustration #OriginalCharacter"
+    },
+    {
+      "day": 5,
+      "slug": "memory-turn4-turn80",
+      "theme": "Day 5 挤牙膏：第 80 轮记住第 4 轮伏笔的长线记忆名场面",
+      "image": "assets/drip-day5-memory.png",
+      "twitter": "Nothing beats when a character recalls a throwaway detail from 76 messages ago without you reminding them.\n\nWe pair checkpoint summaries with a memory graph so quiet callbacks survive across multi-chapter arcs.\n\nBest unprompted callback an AI character ever pulled on you?",
+      "twitterSelfReply": "Test the memory engine free in browser (120 Coins included): https://play.xujing.org",
+      "threads": "The whole reason we kept tinkering on Loomvale's memory system:\n\nYou mention on turn 4 that gardenias give you a headache. Seventy-six messages and three chapters later, the character picks up a vase at a flower stall and puts it back down without making a big speech about it.\n\nQuiet continuity is what turns a chatbot into an actual story. Link in bio if you want to try a long-form arc.",
+      "instagram": "Turn 4: a throwaway remark about gardenias.\nTurn 80: an unprompted quiet callback three chapters later.\n\nLoomvale combines checkpoint summaries with graph memory so long-form stories keep their emotional continuity instead of resetting every 20 messages.\n\nStart a free story in your browser via link in bio.\n\n#InteractiveFiction #Storytelling #Loomvale #CharacterWriting #SlowBurn #Bookish"
+    },
+    {
+      "day": 6,
+      "slug": "browser-play-zero-install",
+      "theme": "Day 6 挤牙膏：官宣 play.xujing.org 浏览器免装即玩 + 120 免费星币",
+      "image": "assets/drip-day0-intro.png",
+      "twitter": "No APK sideload, no API key maze, no waitlist.\n\nLoomvale runs straight in Safari or desktop Chrome, syncs with Android & iOS TestFlight, imports SillyTavern PNG V2/CCv3 cards in one click, and starts every account with 120 free Coins. Link in reply.",
+      "twitterSelfReply": "Launch straight in browser here: https://play.xujing.org (or download Android/iOS at https://xujing.org)",
+      "threads": "Quick update for anyone who wanted to try Loomvale without installing an app first:\n\nOur web app is now live straight in mobile Safari and desktop browsers - full English / Traditional / Simplified Chinese UI, 1-click SillyTavern PNG card import, and 120 free Coins on signup so you can judge the writing quality yourself before spending a cent.\n\nLink in bio.",
+      "instagram": "No API keys. No setup maze. No app install required.\n\nOpen Loomvale directly in Safari or desktop Chrome with full English / 繁體 / 简体 UI, 1-click SillyTavern PNG card import, and 120 complimentary Coins to explore characters and worlds right away.\n\nTap the link in bio to launch in browser.\n\n#Loomvale #InteractiveFiction #WebApp #SillyTavern #CreativeWriting"
+    },
+    {
+      "day": 7,
+      "slug": "ooc-benchmark-challenge",
+      "theme": "Day 7 周末互动：Hugging Face 多轮 OOC 评测集邀社区跑分吐槽",
+      "image": "assets/drip-day1-antislop.png",
+      "twitter": "Weekend challenge for local-LLM & SillyTavern folks:\n\nWe put a synthetic multi-turn OOC benchmark on Hugging Face so you can test whether a model actually holds persona under pressure instead of trusting coding leaderboards.\n\nWhich model surprised you most for RP this month?",
+      "twitterSelfReply": "Browse the Parquet dataset on Hugging Face (huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets) or join our Discord to compare runs: https://discord.gg/cWTyj5PK2",
+      "threads": "Benchmarks love math and coding scores, but almost nobody tests whether a model stays in character after 15 turns of emotional friction.\n\nWe put our multi-turn OOC synthetic benchmark cards up on Hugging Face with live Parquet preview so anyone can test their favorite models and compare notes in our Discord.\n\nWhich model has the most natural prose for storytelling right now in your experience?",
+      "instagram": "Coding benchmarks don't tell you if a model can write a believable scene.\n\nWe published our open-source multi-turn OOC benchmark dataset and model presets on Hugging Face & GitHub so writers and developers can test character consistency for themselves.\n\nGrab the dataset or join our Discord community via link in bio.\n\n#OpenSource #HuggingFace #Loomvale #AIWriting #InteractiveFiction #IndieDev"
+    }
+  ],
+  "redditSeedPost": {
+    "targetSubreddits": ["r/SillyTavernAI", "r/LocalLLaMA", "r/SideProject"],
+    "title": "[Open Source / MIT] We open-sourced our production SillyTavern presets (95.6% prefix cache hit), anti-slop quality checker, and multi-turn OOC benchmark dataset",
+    "body": "Hey everyone — we've been running a small cross-platform interactive fiction studio (Loomvale / XuJing) and spent the last few months fighting three problems every SillyTavern user knows too well:\n\n1. **Prefix cache invalidation**: Moving volatile state/timestamps strictly to the tail and freezing the static character/world prefix pushed our DeepSeek V3 & Gemini single-session cache hits to **95.6%**.\n2. **Cliché / AI-slop drift after turn 25**: We built a zero-dependency Node quality linter that catches repetitive purple-prose patterns and OOC slips.\n3. **Evaluating roleplay models beyond coding benchmarks**: We put together a synthetic multi-turn OOC benchmark dataset on Hugging Face (Parquet preview enabled).\n\nEverything (4 model-specific SillyTavern JSON presets, the linter script, and the benchmark cards) is MIT-licensed and free with no account required:\n- GitHub: https://github.com/XuJing-team/xujing-rp-prompts\n- Hugging Face: https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets\n\nHappy to answer questions about how we structured the cache-safe prompt layout or take PRs for new anti-slop rules!"
+  }
+}
