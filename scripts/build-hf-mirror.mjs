@@ -11,6 +11,7 @@ fs.rmSync(mirrorDir, { recursive: true, force: true });
 fs.mkdirSync(presetsDir, { recursive: true });
 
 fs.copyFileSync(path.join(rootDir, "huggingface", "README.md"), path.join(mirrorDir, "README.md"));
+fs.copyFileSync(path.join(rootDir, "LICENSE"), path.join(mirrorDir, "LICENSE"));
 fs.copyFileSync(path.join(rootDir, "UPDATES.md"), path.join(mirrorDir, "UPDATES.md"));
 fs.copyFileSync(path.join(rootDir, "eval", "benchmark-cards.jsonl"), path.join(mirrorDir, "benchmark-cards.jsonl"));
 fs.copyFileSync(path.join(rootDir, "eval", "check-reply.mjs"), path.join(mirrorDir, "check-reply.mjs"));

@@ -46,6 +46,7 @@ function verifyMirror(dir) {
   const mirrorDir = path.join(dir, "hf-mirror");
   const required = [
     "README.md",
+    "LICENSE",
     "UPDATES.md",
     "benchmark-cards.jsonl",
     "check-reply.mjs",

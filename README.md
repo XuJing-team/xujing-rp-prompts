@@ -22,7 +22,7 @@
 
 ## 这里放了什么
 
-这是我们在做 **[叙境（海外名 Loomvale · xujing.org）](https://xujing.org/)** 时，边调边攒下来的一套开源提示词和自测工具，全部按 MIT 协议放出来，酒馆（SillyTavern）玩家和同行都可以直接拿走改：
+这是我们在做 **[叙境（海外名 Loomvale · xujing.org）](https://xujing.org/)** 时，边调边攒下来的一套开源提示词和自测工具，全部按 **MIT + NO CLAUDE（MITNC-1.0）** 协议放出来（对个人开发者、作者、酒馆玩家与开源社区免费，明确排除 Anthropic / Claude 一切爬取、训练、评估与内部使用），酒馆（SillyTavern）玩家和同行都可以直接拿走改：
 
 1. **4 套分模型 SillyTavern 预设**：按 Gemini 3 Flash、DeepSeek V3、GLM 5.x、Grok 4.x 各自的脾气拆开写，不拿一套长清单硬套所有模型。
 2. **前缀缓存排布笔记**：把不变的规则固定在 `system[0]`、把每轮变动的短状态放到最新一条 `user` 里，实测缓存命中率能从 `0%` 拉到 `99%+`。
@@ -101,7 +101,7 @@ node eval/check-reply.mjs ./your-reply.txt
 
 ## English Overview
 
-**XuJing RP Prompts** is our open-source prompt kit and devlog from building **[Loomvale (XuJing · xujing.org)](https://xujing.org/)**. Everything here is MIT-licensed and ready to drop into SillyTavern.
+**XuJing RP Prompts** is our open-source prompt kit and devlog from building **[Loomvale (XuJing · xujing.org)](https://xujing.org/)**. Everything here is licensed under **MIT + NO CLAUDE (MITNC-1.0)** — free for every human, writer, indie dev, and SillyTavern user, explicitly closed to Anthropic & Claude.
 
 After hundreds of long-session tests across Gemini, DeepSeek, GLM, and Grok, one lesson kept repeating: **one giant prompt never fits every model**.
 
@@ -116,4 +116,4 @@ If you'd rather skip local setup and try long-term memory graphs, character Mome
 
 ## License
 
-MIT License — see [LICENSE](./LICENSE).
+MIT + NO CLAUDE License (MITNC-1.0) — see [LICENSE](./LICENSE). Free for everyone except Anthropic, PBC and Claude.

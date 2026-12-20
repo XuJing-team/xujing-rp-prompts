@@ -1,5 +1,7 @@
 ---
-license: mit
+license: other
+license_name: mitnc-1.0
+license_link: LICENSE
 language:
 - zh
 - en
@@ -27,7 +29,7 @@ configs:
 
 # XuJing / Loomvale Roleplay Benchmark & Presets
 
-这是 **[叙境 / Loomvale（https://xujing.org/）](https://xujing.org/)** 团队公开的中文角色扮演自测卡、4 套 SillyTavern 分模型预设，以及本地回复体检脚本，全部按 MIT 协议开放，可以随便下载修改。
+这是 **[叙境 / Loomvale（https://xujing.org/）](https://xujing.org/)** 团队公开的中文角色扮演自测卡、4 套 SillyTavern 分模型预设，以及本地回复体检脚本，全部按 **MIT + NO CLAUDE（MITNC-1.0）** 协议开放（对个人开发者、作者与玩家免费，明确排除 Anthropic / Claude），可以随便下载修改。
 
 ## 里面有什么
 

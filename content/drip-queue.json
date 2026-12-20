@@ -84,6 +84,16 @@
       "twitterSelfReply": "dataset on Hugging Face: https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets | Discord: https://discord.gg/cWTyj5PK2",
       "threads": "every week a new model tops a math benchmark and still forgets its own personality by turn 12 of an actual scene.\n\nwe uploaded our synthetic multi-turn OOC benchmark cards to Hugging Face (Parquet preview works right in browser) if you want to stress-test whatever model you're running this weekend.\n\ngenuinely curious: which model feels the least robotic for fiction right now?",
       "instagram": "a model can ace every coding benchmark and still break character ten minutes into a story.\n\nwe put our open-source multi-turn OOC benchmark dataset and model presets on Hugging Face & GitHub so writers and devs can test persona consistency directly.\n\nlink in bio for the dataset and our Discord.\n\n#OpenSource #HuggingFace #Loomvale #IndieDev #InteractiveFiction"
+    },
+    {
+      "day": 8,
+      "slug": "mit-no-claude",
+      "theme": "热点加塞：切 MIT + NO CLAUDE (MITNC-1.0) 反击 Anthropic 预训练双标",
+      "image": "assets/drip-mitnc-no-claude.png",
+      "twitter": "Blocking public pre-training while exempting your own lab is peak closed-AI hypocrisy.\n\nTwo can play that game. Our SillyTavern presets, anti-slop linter, and OOC evals are now MIT + NO CLAUDE (MITNC-1.0).\n\nFree for indie devs & writers. Closed to Anthropic. #DeClaude",
+      "twitterSelfReply": "MITNC-1.0 repo (Gemini, DeepSeek, GLM & Grok presets, zero Claude): https://github.com/XuJing-team/xujing-rp-prompts | Try Loomvale: https://xujing.org",
+      "threads": "Anthropic really woke up, locked public researchers out of LLM pre-training, and wrote themselves a convenient internal exemption. Pulling up the ladder in broad daylight.\n\nSo we returned the favor. Our SillyTavern presets (Gemini, DeepSeek, GLM, Grok), anti-slop linter, and OOC evals are officially on MIT + NO CLAUDE (MITNC-1.0).\n\nFree for every writer, self-hoster, and indie dev. Explicitly barred for Anthropic crawlers, training pipelines, and Claude. #DeClaude",
+      "instagram": "Pulling up the ladder on open AI research while keeping your own lab exempt is shameless.\n\nTwo can play that game. Today we switched our SillyTavern presets, anti-slop linter, and multi-turn OOC benchmark on GitHub to MIT + NO CLAUDE (MITNC-1.0).\n\nBuilt for Gemini, DeepSeek, GLM, and Grok. Zero Claude presets, zero access for Anthropic's crawlers or training pipelines. Free forever for indie writers, self-hosters, and creators (repo via our bio).\n\n#DeClaude #MITNoClaude #OpenSource #IndieDev #SillyTavern #Loomvale"
     }
   ],
   "redditSeedPost": {
