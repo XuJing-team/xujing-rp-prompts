@@ -57,6 +57,15 @@
       "enabled": false,
       "injection_position": 0,
       "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_card_style_priority",
+      "name": "【叙境】卡权优先·话少/留白卡适配（按需勾选）",
+      "file": "modules/09-card-style-priority.md",
+      "role": "system",
+      "enabled": false,
+      "injection_position": 0,
+      "injection_depth": 4
     }
   ]
 }

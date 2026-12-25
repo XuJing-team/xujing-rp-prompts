@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-12-25 · 开源预设 `v1.2.0`（Grok 4 甜点回调 `0.82/0.92` + 卡权优先模块 + 矛盾与道具循环检测器）
+
+### 1. Grok 4.x 采样甜点实测修正（`0.96 / 0.94` → `0.82 / 0.92`）
+- 上一版 `v1.1.0` 给 Grok 4.x 配的 `0.96 / 0.94` 在短对话下灵气很足，但跑长对话（尤其在无思考模式下）容易诱发两类隐性故障：**同轮对白指令自相矛盾**（例如前一句叫你赶紧睡、后一句又不准睡）与 **跨轮道具循环**（连续 3 轮反复摩挲或扯同一件物品）。
+- 经过多组长对话回归实测，正式回调至 **`temperature: 0.82` / `top_p: 0.92`**（仍严格保持 `frequency_penalty: 0` / `presence_penalty: 0`），既契合 xAI 与酒馆社区的 `0.7–0.85` 稳态区间，又显著压低长对话跑偏率。
+
+### 2. 新增可选开关：卡权优先·话少/留白卡适配（`modules/09-card-style-priority.md`）
+- 面向话少、冷淡克制、偏短句口语或偏爱省略号留白的角色卡，新增独立可勾选的「卡权优先」模块（默认关闭，按需勾选），避免通用文风规则强行凑足长段落或硬塞微表情。
+- 全套预设补充**中文双引号边界纪律**：`“”` 只包裹角色真实说出口的话，纯动作、神态与环境旁白绝不加双引号。
+
+### 3. 零依赖质检脚本 `eval/check-reply.mjs` 算法升级
+- **同轮对白指令自相矛盾检测**（`detectIntraTurnContradiction`）：精准识别同轮中“闭嘴/随便说”“快走/别走”“快睡/不准睡”三类高发矛盾，同时内置否定前缀、转述引语、转折改口词与跨时间叫醒白名单，避免误杀正常情绪拉扯。
+- **跨轮换词复演与 3 轮道具循环检测**（`detectCrossTurnLoop`）：补齐多段不重叠公共片段（`paraphrasedLoop`）与跨 3 轮 4-gram 道具短语循环识别，并导出 `ZERO_PINK_ELEPHANT_ADVANCE_ANCHOR`（零粉红大象正向翻篇锚，绝不把重复词字面回写进提示词）。
+
+### English Summary · Open-Source Presets v1.2.0 (2026-12-25)
+- **Grok 4.x Sampling Fix (`0.96/0.94` -> `0.82/0.92`, penalties off)**: Long non-thinking chats at `0.96` triggered intra-turn contradictions and multi-turn prop loops. Dialing back to `0.82 / 0.92` stabilized long sessions while keeping prose sharp.
+- **New Optional Toggle (`09-card-style-priority.md`)**: Lets laconic, minimal-prose, or ellipsis-heavy character cards keep their native pacing without forced paragraph padding, plus strict dialogue-only quotation boundaries.
+- **Upgraded Zero-Dep Evaluator (`eval/check-reply.mjs`)**: Added high-confidence intra-turn contradiction checks, paraphrased cross-turn loop detection, and 3-turn recurring prop/phrase loop detection.
+
+---
+
 <!-- xujing-release:v4.9.10:start -->
 ## 2026-12-19 · v4.9.10（酒馆 PNG V2 / CCv3 角色卡与世界书直导 + 文游保存免费）
 

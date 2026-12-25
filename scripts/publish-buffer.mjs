@@ -36,7 +36,7 @@ const RELEASE_URL = (
 ).trim();
 const DELIVERY_MODE = (process.env.BUFFER_DELIVERY_MODE || "queue").trim().toLowerCase();
 const TARGET_SERVICES = new Set(
-  (process.env.BUFFER_CHANNELS || "instagram,threads,twitter")
+  (process.env.BUFFER_CHANNELS || "twitter")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),

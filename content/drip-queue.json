@@ -94,6 +94,16 @@
       "twitterSelfReply": "MITNC-1.0 repo (Gemini, DeepSeek, GLM & Grok presets, zero Claude): https://github.com/XuJing-team/xujing-rp-prompts | Try Loomvale: https://xujing.org",
       "threads": "Anthropic really woke up, locked public researchers out of LLM pre-training, and wrote themselves a convenient internal exemption. Pulling up the ladder in broad daylight.\n\nSo we returned the favor. Our SillyTavern presets (Gemini, DeepSeek, GLM, Grok), anti-slop linter, and OOC evals are officially on MIT + NO CLAUDE (MITNC-1.0).\n\nFree for every writer, self-hoster, and indie dev. Explicitly barred for Anthropic crawlers, training pipelines, and Claude. #DeClaude",
       "instagram": "Pulling up the ladder on open AI research while keeping your own lab exempt is shameless.\n\nTwo can play that game. Today we switched our SillyTavern presets, anti-slop linter, and multi-turn OOC benchmark on GitHub to MIT + NO CLAUDE (MITNC-1.0).\n\nBuilt for Gemini, DeepSeek, GLM, and Grok. Zero Claude presets, zero access for Anthropic's crawlers or training pipelines. Free forever for indie writers, self-hosters, and creators (repo via our bio).\n\n#DeClaude #MITNoClaude #OpenSource #IndieDev #SillyTavern #Loomvale"
+    },
+    {
+      "day": 9,
+      "slug": "grok-temp-fix-v120",
+      "theme": "v1.2.0 开源修正：Grok 4 温度回调 0.82/0.92 + 同轮矛盾与跨轮道具循环检测器",
+      "image": "assets/xujing-x-benchmark-card-v120.png",
+      "twitter": "quick fix to our open-source Grok 4 RP preset (v1.2.0):\n\n0.96 felt lively on turn 3, then started causing same-turn contradictions and 3-turn prop loops on turn 30.\n\npulled it down to temp 0.82 / top_p 0.92 (no penalties) and shipped both detectors in our checker. link below.",
+      "twitterSelfReply": "v1.2.0 release (updated Grok 4 JSON, card-style priority toggle & loop/contradiction checker): https://github.com/XuJing-team/xujing-rp-prompts/releases/tag/v1.2.0",
+      "threads": "small correction to our open-source Grok 4 roleplay preset.\n\n0.96 looked great in short tests, then long non-thinking chats started contradicting themselves in the same reply and repeating the exact same prop three turns straight. dialing back to temp 0.82 / top_p 0.92 (penalties off) fixed it.\n\nv1.2.0 is up on GitHub with the updated JSON, a card-style priority toggle for quiet characters, and both loop/contradiction checks in our zero-dep linter.",
+      "instagram": "we walked back our Grok 4 roleplay temperature from 0.96 to 0.82.\n\nshort tests hid two long-chat bugs: same-turn contradictions and repeating the same physical prop three turns in a row. v1.2.0 ships the tuned 0.82 / 0.92 preset, a quiet-character style toggle, and both detectors in our zero-dependency checker on GitHub.\n\n#OpenSource #SillyTavern #PromptEngineering #Grok4 #Loomvale"
     }
   ],
   "redditSeedPost": {

@@ -13,7 +13,7 @@
   <a href="https://xujing.org/">叙境 / Loomvale 官网</a> ·
   <a href="https://discord.gg/cWTyj5PK2">Discord 社区</a> ·
   <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face</a> ·
-  <a href="./UPDATES.md">更新日志 (v4.9.10)</a> ·
+  <a href="./UPDATES.md">更新日志 (v1.2.0)</a> ·
   <a href="./docs/model-quirks.md">各模型踩坑笔记</a> ·
   <a href="./modules/06-prefix-cache-layout.md">前缀缓存排布</a>
 </p>
@@ -33,14 +33,14 @@
 
 ---
 
-## 最近干了什么（2026-12-19 · v4.9.10）
+## 最近干了什么（2026-12-25 · 开源预设 `v1.2.0`）
 
 > 完整记录在 [UPDATES.md](./UPDATES.md)
 
-- **统一导入做成 2×2 入口，酒馆卡直接进手机**：现在可以把 SillyTavern 的 PNG V2 / CCv3 角色卡（连带内嵌 `character_book` 世界书）、独立世界书 JSON、文游模拟器和外部聊天分享链接直接导进叙境，大文件加了防卡死解析。
-- **文游模拟器保存免费了**：顺手把编译器里的地点专属行动和字段初始值提取也补齐了。
-- **简中 / 繁中 / English（Loomvale）三语全量上线**：Web 和双端 App 随时切换语言，公开广场做好了繁/英文学门面，切到英文开聊角色会直接用自然英文回你。
-- **角色卡多背景 + 开源预设 `v1.1.0`**：单张角色卡最多挂 5 张静态场景图 + 2 个动态 MP4；开源预设侧已包含 **Grok 4.x 零粉红大象版**、脏开场白清洗脚本，并把四套预设默认窗口放宽到 `128k–200k` / `16,384` tokens（按自己钱包和通道限额随便调）。
+- **Grok 4.x 采样甜点修正（`0.96 / 0.94` → `0.82 / 0.92`，仍不传 penalty）**：长对话无思考模式下 `0.96` 容易诱发同轮指令矛盾（前脚叫你睡、后脚不准睡）与跨轮道具循环；回调至 `0.82 / 0.92` 后明显更稳，与 xAI 及酒馆社区建议区间一致。
+- **新增「卡权优先·话少/留白卡适配」可选模块（[09-card-style-priority.md](./modules/09-card-style-priority.md)）**：话少、克制、偏爱省略号留白的角色卡不再被通用规则强行凑长段；同时全套预设明确「中文双引号只包说出口的话，纯动作旁白不加双引号」。
+- **回复质检脚本 `eval/check-reply.mjs` 双算法升级（零依赖）**：在原有 AI 味与 bigram 重合度基础上，新增 **高置信同轮对白指令自相矛盾检测** 与 **跨 3 轮道具/换词循环检测**，并导出 `ZERO_PINK_ELEPHANT_ADVANCE_ANCHOR` 零粉红大象正向翻篇锚写法参考。
+- **叙境 / Loomvale 产品侧同步演进**：已支持 SillyTavern PNG V2 / CCv3 角色卡与世界书直导、三语版（简中 / 繁中 / English）全量上线与长期记忆持续演进。
 
 ---
 
@@ -50,7 +50,7 @@
 
 | 模型家族 | 常见老毛病 | 这套预设的做法 | 实测采样 & 默认窗口 | SillyTavern 文件 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Grok 4 / 4.x** | 写禁用词反而触发“粉红大象”越禁越写；极易照抄脏开场白；接口不认 penalty | 全文不出现禁用套词字面，按性格分轨写反应，配开场白清洗脚本 | `temp 0.96` / `top_p 0.94`<br>*(penalty=0 · 200k / 16384)* | `dist/sillytavern/xujing-grok-4-static.json` |
+| **Grok 4 / 4.x** | 写禁用词反而触发“粉红大象”；无思考模式高温（`0.96+`）长对话易自相矛盾或跨轮道具循环；接口不认 penalty | 全文不出现禁用套词字面，按性格分轨写反应，回调甜点温度至 `0.82`，配开场白清洗脚本 | `temp 0.82` / `top_p 0.92`<br>*(penalty=0 · 200k / 16384)* | `dist/sillytavern/xujing-grok-4-static.json` |
 | **Gemini 3 Flash / 2.5+** | 长规则容易把人设压平；长对话里偶尔复读前两轮台词 | 做减法：短演绎契约 + 尾部人设锚定 + 先看历史防复读 | `temp 0.95` / `top_p 0.94`<br>*(重生成可拉到 1.15–1.20 · 200k / 16384)* | `dist/sillytavern/xujing-gemini-3-flash-static.json` |
 | **DeepSeek V3 / Chat** | 听正向写法远好于否定清单；容易滑进电报体碎短句或机械服软 | 动作/神态/台词三要素正向写实 + 反碎句反服软 + 固定前缀吃满缓存 | `temp 0.95–0.98` / `top_p 0.94`<br>`freq 0.12` / `pres 0.15` *(128k / 16384)* | `dist/sillytavern/xujing-deepseek-v3-static.json` |
 | **GLM 5.x / Flash** | 温度高了容易串语种、满屏破折号，偶尔把角色和用户的外貌写混 | 正向文风 + 主语归属核对 + 控温守住 `0.88` 线 | `temp 0.82` / `top_p 0.92`<br>`freq 0.12` / `pres 0.20` *(128k / 16384)* | `dist/sillytavern/xujing-glm-5-flash-static.json` |

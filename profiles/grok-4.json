@@ -2,15 +2,15 @@
   "id": "xujing-grok-4-static",
   "displayName": "XuJing Grok 4.x (Zero Pink-Elephant Novel)",
   "modelFamily": "Grok 4 / Grok 4.x",
-  "summary": "零粉红大象单 system 高缓存版：全文不含禁用套词字面，按性格分流情绪反应；不传不支持的 penalty 参数，默认 200k 长剧情窗口与 16384 输出上限（可按需自由调小/调大）。",
+  "summary": "零粉红大象单 system 高缓存版：全文不含禁用套词字面，按性格分流情绪反应；v1.2.0 实测将温度由 0.96 回调至 0.82 / top_p 0.92（关闭 penalty），根治长对话同轮自相矛盾与跨轮道具循环；默认 200k / 16384 可自由调节。",
   "sampling": {
-    "temperature": 0.96,
-    "top_p": 0.94,
+    "temperature": 0.82,
+    "top_p": 0.92,
     "frequency_penalty": 0,
     "presence_penalty": 0,
     "max_context": 200000,
     "max_tokens": 16384,
-    "regenerate_note": "xAI 官方 Grok 4 系列不支持 frequency_penalty / presence_penalty，请保持两项 penalty 为 0 或关闭；重生成时可将 temperature 轻提至 1.01。若角色卡开场白含 <START>/角色名:/*星号* 等脏格式，建议先用 scripts/sanitize-greeting.mjs 清洗以防 Grok 照抄。上下文与输出上限可按自身 API 限额和剧情长度自由调节。"
+    "regenerate_note": "v1.2.0 实测定稿：xAI 官方与酒馆社区均建议 Grok 4 系列落在 0.7–0.85 且不传 penalty；0.96 在无思考模式长对话下易诱发同轮指令矛盾与跨轮道具循环，回调至 0.82 / 0.92 稳态最优（重生成可轻提至 0.88–0.92）。开场白若含 <START>/角色名:/*星号* 建议先用 scripts/sanitize-greeting.mjs 清洗。上下文与输出上限可按自身 API 限额自由调节。"
   },
   "modules": [
     {
@@ -44,6 +44,15 @@
       "identifier": "xujing_anti_repeat",
       "name": "【叙境】历史参照型防复读（按需勾选）",
       "file": "modules/05-anti-repeat-history.md",
+      "role": "system",
+      "enabled": false,
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "xujing_card_style_priority",
+      "name": "【叙境】卡权优先·话少/留白卡适配（按需勾选）",
+      "file": "modules/09-card-style-priority.md",
       "role": "system",
       "enabled": false,
       "injection_position": 0,

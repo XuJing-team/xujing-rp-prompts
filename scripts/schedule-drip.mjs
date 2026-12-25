@@ -31,7 +31,7 @@ if (!DRY_RUN && !BUFFER_API_KEY) {
 
 const DRIP_MODE = (process.env.DRIP_MODE || "draft").trim().toLowerCase();
 const TARGET_SERVICES = new Set(
-  (process.env.DRIP_CHANNELS || "twitter,instagram,threads")
+  (process.env.DRIP_CHANNELS || "twitter")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),
@@ -203,12 +203,13 @@ async function main() {
 
       const saveToDraft = DRIP_MODE === "draft";
       const useCustomTime = DRIP_MODE === "schedule";
+      const isNow = DRIP_MODE === "now";
 
       const input = {
         channelId: ch.id,
         text,
         schedulingType: "automatic",
-        mode: useCustomTime ? "customScheduled" : "addToQueue",
+        mode: isNow ? "shareNow" : useCustomTime ? "customScheduled" : "addToQueue",
         ...(useCustomTime ? { dueAt: dueAtIso } : {}),
         needsApproval: false,
         saveToDraft,
