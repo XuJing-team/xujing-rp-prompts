@@ -13,7 +13,8 @@
   <a href="https://xujing.org/">叙境 / Loomvale 官网</a> ·
   <a href="https://discord.gg/cWTyj5PK2">Discord 社区</a> ·
   <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face</a> ·
-  <a href="./UPDATES.md">更新日志 (v1.2.0)</a> ·
+  <a href="./UPDATES.md">更新日志 (v1.3.0)</a> ·
+  <a href="./tools/local-slm/README.md">本地小模型工具箱 (GGUF + MCP)</a> ·
   <a href="./docs/model-quirks.md">各模型踩坑笔记</a> ·
   <a href="./modules/06-prefix-cache-layout.md">前缀缓存排布</a>
 </p>
@@ -33,14 +34,13 @@
 
 ---
 
-## 最近干了什么（2026-12-25 · 开源预设 `v1.2.0`）
+## 最近干了什么（2026-12-27 · `v1.3.0` 开源本地小模型 GGUF + MCP 工作流工具箱）
 
-> 完整记录在 [UPDATES.md](./UPDATES.md)
+> 完整记录在 [UPDATES.md](./UPDATES.md) · 工具使用手册见 [tools/local-slm/README.md](./tools/local-slm/README.md)
 
-- **Grok 4.x 采样甜点修正（`0.96 / 0.94` → `0.82 / 0.92`，仍不传 penalty）**：长对话无思考模式下 `0.96` 容易诱发同轮指令矛盾（前脚叫你睡、后脚不准睡）与跨轮道具循环；回调至 `0.82 / 0.92` 后明显更稳，与 xAI 及酒馆社区建议区间一致。
-- **新增「卡权优先·话少/留白卡适配」可选模块（[09-card-style-priority.md](./modules/09-card-style-priority.md)）**：话少、克制、偏爱省略号留白的角色卡不再被通用规则强行凑长段；同时全套预设明确「中文双引号只包说出口的话，纯动作旁白不加双引号」。
-- **回复质检脚本 `eval/check-reply.mjs` 双算法升级（零依赖）**：在原有 AI 味与 bigram 重合度基础上，新增 **高置信同轮对白指令自相矛盾检测** 与 **跨 3 轮道具/换词循环检测**，并导出 `ZERO_PINK_ELEPHANT_ADVANCE_ANCHOR` 零粉红大象正向翻篇锚写法参考。
-- **叙境 / Loomvale 产品侧同步演进**：已支持 SillyTavern PNG V2 / CCv3 角色卡与世界书直导、三语版（简中 / 繁中 / English）全量上线与长期记忆持续演进。
+- **开源 4 份本地自研 GGUF 权重（Hugging Face · `MITNC-1.0`）**：将叙境日常跑在 16 GB Mac mini M4 上的 4 份核心轻量模型权重开源至 **[xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)**：`bge-m3-xj-v1`（RP 记忆向量，605 MB）、`bge-reranker-xj-v1`（记忆精排，606 MB）、`lora_q35_pres_v2`（对话四分类分段标注 LoRA，14 MB）与 `lora_q35_cons_v1`（记忆合并/去重裁决 LoRA，14 MB）。
+- **零依赖 CLI + 标准 MCP Server（[tools/local-slm/](./tools/local-slm/README.md)）**：内置 Exact-Key GBNF 语法生成器（数学保证 100% 合法 JSON）、防老盖新确定性校验器与 `llama-server` 一键启动脚本，可直接作为 MCP Server 接入 Cursor / Antigravity / Agent 工作流。
+- **Grok 4.x 采样修正 & 质检脚本升级（`v1.2.0`）**：Grok 4.x 回调至 `0.82 / 0.92` 零 penalty；新增「卡权优先·话少/留白卡适配」可选开关；`eval/check-reply.mjs` 支持同轮自相矛盾与跨 3 轮道具循环检测。
 
 ---
 

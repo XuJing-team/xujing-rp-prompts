@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-27 · `v1.3.0`（开源 4 份本地自研 GGUF 小模型 + 零依赖 MCP/CLI 工作流工具箱）
+
+将叙境日常稳定跑在 16 GB Apple Silicon（Mac mini M4）上的 4 份纯文本/检索基础设施小模型，连同 Exact-Key GBNF、校验器与标准 MCP Server 一起按 **`MIT + NO CLAUDE (MITNC-1.0)`** 协议开源：
+
+### 1. Hugging Face 权重包（`xujing-team/xujing-rp-slm-suite-gguf`）
+- **`bge-m3-xj-v1-Q8_0.gguf`（605 MB）**：中文角色扮演长期记忆向量模型（Metal GPU 短句 `23–26 ms`）。
+- **`bge-reranker-xj-v1-Q8_0.gguf`（606 MB）**：中文剧情记忆灰区 Top-10 精排模型（Metal GPU `145 ms`）。
+- **`lora_q35_pres_v2.gguf`（14 MB，Qwen3.5-2B LoRA）**：将中文 RP 回复无损标注为 `action / dialogue / thought / narration`，配合 Exact-Key GBNF 数学保证 100% 合法 JSON。
+- **`lora_q35_cons_v1.gguf`（14 MB，Qwen3.5-2B LoRA）**：长期记忆冲突合并/取代/取消 JSON 裁决器，配合确定性时间规则杜绝旧记忆覆盖新记忆。
+
+### 2. GitHub 工作流工具箱（`tools/local-slm/`）
+- **零依赖标准 MCP Server（`tools/local-slm/mcp-server.mjs`）**：提供 `rp_embed_text`、`rp_rerank_memories`、`rp_segment_reply`、`rp_consolidate_mems` 四个即插即用工具，可直接接入任意 MCP 客户端或 Agent 工作流。
+- **一键本地启动脚本（`tools/local-slm/start-llama-stack.sh`）** 与 **CLI 工具（`tools/local-slm/cli.mjs`）**，支持离线验证 Exact-Key GBNF。
+
+---
+
 ## 2026-12-25 · 开源预设 `v1.2.0`（Grok 4 甜点回调 `0.82/0.92` + 卡权优先模块 + 矛盾与道具循环检测器）
 
 ### 1. Grok 4.x 采样甜点实测修正（`0.96 / 0.94` → `0.82 / 0.92`）

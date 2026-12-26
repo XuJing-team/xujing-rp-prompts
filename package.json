@@ -1,9 +1,9 @@
 {
   "name": "xujing-rp-prompts",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": false,
   "type": "module",
-  "description": "XuJing (叙境) official engineering devlogs and open-source multi-model roleplay prompt architecture, prefix-cache specs, and quality evaluators.",
+  "description": "XuJing (叙境) official engineering devlogs and open-source multi-model roleplay prompt architecture, prefix-cache specs, quality evaluators, and local GGUF SLM MCP toolkit.",
   "homepage": "https://xujing.org/",
   "scripts": {
     "build:presets": "node scripts/build-st-presets.mjs",
@@ -11,7 +11,9 @@
     "verify": "node scripts/verify-repo.mjs",
     "eval:sample": "node eval/check-reply.mjs --sample",
     "sanitize:sample": "node scripts/sanitize-greeting.mjs --sample",
-    "test": "node --test eval/check-reply.test.mjs scripts/sanitize-greeting.test.mjs"
+    "slm:gbnf": "node tools/local-slm/cli.mjs gbnf \"他把伞靠在门边。「今晚雨停了。」我心里松了口气。\"",
+    "slm:mcp": "node tools/local-slm/mcp-server.mjs",
+    "test": "node --test eval/check-reply.test.mjs scripts/sanitize-greeting.test.mjs tools/local-slm/contracts.test.mjs"
   },
   "license": "SEE LICENSE IN LICENSE"
 }
