@@ -13,7 +13,7 @@
   <a href="https://xujing.org/">叙境 / Loomvale 官网</a> ·
   <a href="https://discord.gg/cWTyj5PK2">Discord 社区</a> ·
   <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face</a> ·
-  <a href="./UPDATES.md">更新日志 (v1.3.0)</a> ·
+  <a href="./UPDATES.md">更新日志 (v1.3.1)</a> ·
   <a href="./tools/local-slm/README.md">本地小模型工具箱 (GGUF + MCP)</a> ·
   <a href="./docs/model-quirks.md">各模型踩坑笔记</a> ·
   <a href="./modules/06-prefix-cache-layout.md">前缀缓存排布</a>
@@ -34,12 +34,14 @@
 
 ---
 
-## 最近干了什么（2026-12-27 · `v1.3.0` 开源本地小模型 GGUF + MCP 工作流工具箱）
+## 最近干了什么（2026-12-29 · `v1.3.1` 更新两颗新冠军 GGUF 权重）
 
 > 完整记录在 [UPDATES.md](./UPDATES.md) · 工具使用手册见 [tools/local-slm/README.md](./tools/local-slm/README.md)
 
-- **开源 4 份本地自研 GGUF 权重（Hugging Face · `MITNC-1.0`）**：将叙境日常跑在 16 GB Mac mini M4 上的 4 份核心轻量模型权重开源至 **[xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)**：`bge-m3-xj-v1`（RP 记忆向量，605 MB）、`bge-reranker-xj-v1`（记忆精排，606 MB）、`lora_q35_pres_v2`（对话四分类分段标注 LoRA，14 MB）与 `lora_q35_cons_v1`（记忆合并/去重裁决 LoRA，14 MB）。
-- **零依赖 CLI + 标准 MCP Server（[tools/local-slm/](./tools/local-slm/README.md)）**：内置 Exact-Key GBNF 语法生成器（数学保证 100% 合法 JSON）、防老盖新确定性校验器与 `llama-server` 一键启动脚本，可直接作为 MCP Server 接入 Cursor / Antigravity / Agent 工作流。
+- **两颗核心本地小模型权重换代升级（Hugging Face · `MITNC-1.0`）**：在 **[xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)** 新增两份最新自进化微调权重：
+  - **`bge-reranker-xj-v2-Q8_0.gguf`**（606 MB，Model Soup）：ROC-AUC 由 `0.5751` 飙升至 **`0.7901`**（原生底座 `0.5139`），噪声拦截率 7×（`4% → 28%`），M4 `P50` 降至 `150.9ms`；
+  - **`lora_q35_cons_r4.gguf`**（14 MB，单阶段 ORPO）：难例集记忆合并合规率由 `82.5%` 升至 **`100%`**（零旧记忆盖新记忆），难例取代 F1 翻倍以上（`0.219 → 0.538`）。
+- **零依赖 CLI + 标准 MCP Server（[tools/local-slm/](./tools/local-slm/README.md)）**：启动脚本已默认指向 `v2` 精排与 `r4` 合并 LoRA，内置 Exact-Key GBNF 语法生成器与防老盖新校验器。
 - **Grok 4.x 采样修正 & 质检脚本升级（`v1.2.0`）**：Grok 4.x 回调至 `0.82 / 0.92` 零 penalty；新增「卡权优先·话少/留白卡适配」可选开关；`eval/check-reply.mjs` 支持同轮自相矛盾与跨 3 轮道具循环检测。
 
 ---

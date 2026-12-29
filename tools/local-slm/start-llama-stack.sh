@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Launch all 3 local llama-server endpoints for the XuJing RP SLM Suite:
 #   :8090 -> bge-m3-xj-v1-Q8_0.gguf        (RP Memory Embedding, ~605 MB)
-#   :8092 -> bge-reranker-xj-v1-Q8_0.gguf  (RP Memory Reranker,  ~606 MB)
-#   :8093 -> Qwen3.5-2B + 2 LoRAs          (id=0 pres_v2, id=1 cons_v1, ~1.25 GB)
+#   :8092 -> bge-reranker-xj-v2-Q8_0.gguf  (RP Memory Reranker v2 Model Soup, ~606 MB)
+#   :8093 -> Qwen3.5-2B + 2 LoRAs          (id=0 pres_v2, id=1 cons_r4, ~1.25 GB)
 #
 # Prereqs:
 #   1. Install llama.cpp (`brew install llama.cpp` on macOS or build from source)
@@ -20,18 +20,18 @@ echo "[1/3] Starting bge-m3-xj-v1 embedding server on 127.0.0.1:8090 ..."
   -ngl 99 -c 8192 -np 4 -b 2048 -ub 2048 --cache-ram 0 -fa on \
   --host 127.0.0.1 --port 8090 &
 
-echo "[2/3] Starting bge-reranker-xj-v1 rerank server on 127.0.0.1:8092 ..."
+echo "[2/3] Starting bge-reranker-xj-v2 rerank server on 127.0.0.1:8092 ..."
 "$LLAMA_BIN" \
-  -m "$MODEL_DIR/bge-reranker-xj-v1-Q8_0.gguf" \
+  -m "$MODEL_DIR/bge-reranker-xj-v2-Q8_0.gguf" \
   --reranking --pooling rank \
   -ngl 99 -c 4096 -np 4 -b 1024 -ub 1024 --cache-ram 0 -fa on \
   --host 127.0.0.1 --port 8092 &
 
-echo "[3/3] Starting Qwen3.5-2B Multi-LoRA server on 127.0.0.1:8093 (id=0 pres, id=1 cons) ..."
+echo "[3/3] Starting Qwen3.5-2B Multi-LoRA server on 127.0.0.1:8093 (id=0 pres_v2, id=1 cons_r4) ..."
 "$LLAMA_BIN" \
   -m "$MODEL_DIR/qwen35-2b-Q4_K_M.gguf" \
   --lora-scaled "$MODEL_DIR/lora_q35_pres_v2.gguf" 1.0 \
-  --lora-scaled "$MODEL_DIR/lora_q35_cons_v1.gguf" 1.0 \
+  --lora-scaled "$MODEL_DIR/lora_q35_cons_r4.gguf" 1.0 \
   --lora-init-without-apply \
   -ngl 99 -c 8192 -np 2 -ub 512 -fa on \
   --cache-ram 0 --cache-type-k f16 --cache-type-v f16 \

@@ -183,7 +183,6 @@ async function main() {
         id
         name
         service
-        type
         isDisconnected
       }
     }

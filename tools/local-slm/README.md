@@ -7,9 +7,9 @@
 | 模型文件（Hugging Face） | 大小 | 基座 & 形态 | 解决什么问题 | 实测表现（Apple M4） |
 | :--- | ---: | :--- | :--- | :--- |
 | `bge-m3-xj-v1-Q8_0.gguf` | `605 MB` | BGE-M3 微调 GGUF | 中文剧情/角色扮演长期记忆向量化 | 短句 `23–26 ms` / 长句 `134 ms` |
-| `bge-reranker-xj-v1-Q8_0.gguf` | `606 MB` | BGE-Reranker-v2-M3 微调 GGUF | 中文剧情记忆灰区 Top-10 精排 | 单并发 `145 ms`，`P95 < 551 ms` |
+| `bge-reranker-xj-v2-Q8_0.gguf` *(NEW)* | `606 MB` | BGE-Reranker-v2-M3 Model Soup | 中文剧情记忆灰区 Top-10 精排（推荐替代 v1） | ROC-AUC `0.575 → 0.790`，噪声拦截 7×，M4 `150.9 ms` |
 | `lora_q35_pres_v2.gguf` | `14 MB` | Qwen3.5-2B F16 LoRA | 将中文 RP 正文无损标注为 `action/dialogue/thought/narration`（配 Exact-Key GBNF） | 100% 合法 JSON，零跳号零早停 |
-| `lora_q35_cons_v1.gguf` | `14 MB` | Qwen3.5-2B F16 LoRA | 记忆簇冲突裁决（`canonical / supersede / cancel / distinct / validUntil`） | 配合确定性时间规则，杜绝旧覆盖新 |
+| `lora_q35_cons_r4.gguf` *(NEW)* | `14 MB` | Qwen3.5-2B ORPO LoRA | 记忆簇冲突裁决（`canonical / supersede / cancel / distinct / validUntil`） | 难例合规 `82.5% → 100%`（零旧盖新），取代 F1 `0.219 → 0.538` |
 
 - **权重下载（Hugging Face）**：https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf
 

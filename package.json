@@ -1,6 +1,6 @@
 {
   "name": "xujing-rp-prompts",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": false,
   "type": "module",
   "description": "XuJing (叙境) official engineering devlogs and open-source multi-model roleplay prompt architecture, prefix-cache specs, quality evaluators, and local GGUF SLM MCP toolkit.",

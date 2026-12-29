@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-29 · `v1.3.1`（Hugging Face 权重换代：`bge-reranker-xj-v2` & `lora_q35_cons_r4`）
+
+将 Mac mini M4 上最新一轮 ORPO + Model Soup 离线微调的冠军权重同步开源至 [xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)（保留 `v1` 权重作为兼容对照）：
+
+- **`bge-reranker-xj-v2-Q8_0.gguf`（606 MB，零训练 Q8_0 块插值 Model Soup）**：
+  - 排序 `ROC-AUC` 由 `v1` 的 `0.5751`（原生底座 `0.5139`）跃升至 **`0.7901`**；
+  - 负样本 `PR-AUC(neg)` 提升 3 倍（`0.1463 → 0.4479`），噪声拦截率提升 7 倍（`4.0% → 28.0%`）；
+  - M4 实测延迟不升反降：`P50` `172.8ms → 150.9ms`，`P95` `364.1ms → 327.5ms`。
+- **`lora_q35_cons_r4.gguf`（14 MB，Qwen3.5-2B 单阶段 Monolithic ORPO）**：
+  - 难例集（`NEW_40`）合规率从 `82.5%` 升至 **`100.0%`**（旧盖新违规 `4 → 0`，时间期限误标 `3 → 0`，JSON 合法率 `95% → 100%`）；
+  - 难例集记忆取代 `F1` 翻倍以上（`0.219 → 0.538`），基础集 `F1` 升至 `0.667`，难例 `P50` 降至 `2,454ms`。
+- 同步更新 `tools/local-slm/start-llama-stack.sh` 默认加载新权重，并修复 `scripts/publish-buffer.mjs` 查询 Buffer 频道时的旧字段 500 问题。
+
+---
+
 ## 2026-12-27 · `v1.3.0`（开源 4 份本地自研 GGUF 小模型 + 零依赖 MCP/CLI 工作流工具箱）
 
 将叙境日常稳定跑在 16 GB Apple Silicon（Mac mini M4）上的 4 份纯文本/检索基础设施小模型，连同 Exact-Key GBNF、校验器与标准 MCP Server 一起按 **`MIT + NO CLAUDE (MITNC-1.0)`** 协议开源：
