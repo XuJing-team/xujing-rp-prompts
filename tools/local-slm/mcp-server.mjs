@@ -5,9 +5,9 @@
  *
  * Exposes 4 local llama-server backed tools to any MCP-compatible host/workflow:
  *   - rp_embed_text        (bge-m3-xj-v1)
- *   - rp_rerank_memories   (bge-reranker-xj-v1)
+ *   - rp_rerank_memories   (bge-reranker-xj-v2)
  *   - rp_segment_reply     (lora_q35_pres_v2 + Exact-Key GBNF)
- *   - rp_consolidate_mems  (lora_q35_cons_v1 + deterministic temporal validator)
+ *   - rp_consolidate_mems  (lora_q35_cons_r4 + deterministic temporal validator)
  */
 import readline from "node:readline";
 import {
@@ -31,7 +31,7 @@ const TOOLS = [
   },
   {
     name: "rp_rerank_memories",
-    description: "Rerank candidate roleplay memories against the current turn query using local bge-reranker-xj-v1 GGUF.",
+    description: "Rerank candidate roleplay memories against the current turn query using local bge-reranker-xj-v2 GGUF.",
     inputSchema: {
       type: "object",
       properties: {
@@ -57,7 +57,7 @@ const TOOLS = [
   },
   {
     name: "rp_consolidate_mems",
-    description: "Judge a cluster of related memories (canonical / supersede / cancel / distinct / validUntil) using lora_q35_cons_v1 with deterministic guardrails.",
+    description: "Judge a cluster of related memories (canonical / supersede / cancel / distinct / validUntil) using lora_q35_cons_r4 with deterministic guardrails.",
     inputSchema: {
       type: "object",
       properties: {
@@ -95,7 +95,7 @@ export async function handleRpcRequest(req, deps = {}) {
       result: {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "xujing-local-rp-slm", version: "1.3.0" },
+        serverInfo: { name: "xujing-local-rp-slm", version: "1.3.2" },
       },
     };
   }
@@ -145,6 +145,11 @@ export async function handleRpcRequest(req, deps = {}) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("mcp-server.mjs")) {
+  if (process.env.XJ_NO_LIKE_HINT !== "1") {
+    console.error(
+      "[xujing-local-rp-slm] Ready (MITNC-1.0). Helpful? Leave a ❤️ Like on Hugging Face: https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf"
+    );
+  }
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on("line", async (line) => {
     const trimmed = line.trim();

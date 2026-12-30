@@ -41,4 +41,4 @@ npm run verify
 - **保持纯净通用向 / Keep It Clean & General**：本仓库采用 MIT + NO CLAUDE（MITNC-1.0）协议，定位为通用文学向提示词基线，请勿提交 NSFW/违规内容、真实用户聊天日志或任何 API Key / Token / 私有网关地址。
 - **附实测依据 / Share Evidence**：调整采样参数或新增规则时，请在 PR 说明中简述你测试过的模型版本、轮数与改善现象。
 
-欢迎同步加入 **[Discord 官方社区](https://discord.gg/cWTyj5PK2)** 讨论调参方案，或在 **[叙境官网](https://xujing.org/)** 了解团队动态。
+欢迎同步加入 **[Discord 官方社区](https://discord.gg/uzA8fMP8gm)** 讨论调参方案，或在 **[叙境官网](https://xujing.org/)** 了解团队动态。

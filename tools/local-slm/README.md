@@ -11,7 +11,7 @@
 | `lora_q35_pres_v2.gguf` | `14 MB` | Qwen3.5-2B F16 LoRA | 将中文 RP 正文无损标注为 `action/dialogue/thought/narration`（配 Exact-Key GBNF） | 100% 合法 JSON，零跳号零早停 |
 | `lora_q35_cons_r4.gguf` *(NEW)* | `14 MB` | Qwen3.5-2B ORPO LoRA | 记忆簇冲突裁决（`canonical / supersede / cancel / distinct / validUntil`） | 难例合规 `82.5% → 100%`（零旧盖新），取代 F1 `0.219 → 0.538` |
 
-- **权重下载（Hugging Face）**：https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf
+- **权重下载（Hugging Face）**：https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf（觉得好用欢迎在页面顶部点个 **❤️ Like** 支持开源！）
 
 ---
 
@@ -25,8 +25,10 @@ bash tools/local-slm/start-llama-stack.sh
 
 即可在本地暴露 3 个 OpenAI 兼容回环端口：
 - `127.0.0.1:8090` — Embedding（`bge-m3-xj-v1`）
-- `127.0.0.1:8092` — Reranker（`bge-reranker-xj-v1`）
+- `127.0.0.1:8092` — Reranker（`bge-reranker-xj-v2`）
 - `127.0.0.1:8093` — Multi-LoRA SLM（`id=0` 分段标注、`id=1` 记忆合并裁决）
+
+> 一键启动后终端会附带一条 Hugging Face 点赞与社区链接提醒，如需静默可设环境变量 `XJ_NO_LIKE_HINT=1`。
 
 ---
 

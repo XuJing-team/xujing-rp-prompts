@@ -48,4 +48,4 @@ configs:
 
 - **Official Site (Web / Android / iOS)**: https://xujing.org/
 - **GitHub Repo**: https://github.com/XuJing-team/xujing-rp-prompts
-- **Discord Community**: https://discord.gg/cWTyj5PK2
+- **Discord Community**: https://discord.gg/uzA8fMP8gm

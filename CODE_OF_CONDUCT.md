@@ -24,4 +24,4 @@ In the interest of fostering an open, welcoming, and constructive community arou
 
 ## 执行与反馈 / Enforcement
 
-如发现违反本准则的行为，请通过仓库 Issue 或 **[Discord 官方社区](https://discord.gg/cWTyj5PK2)** 联系 `XuJing-team` 维护者，我们会及时核查处理。
+如发现违反本准则的行为，请通过仓库 Issue 或 **[Discord 官方社区](https://discord.gg/uzA8fMP8gm)** 联系 `XuJing-team` 维护者，我们会及时核查处理。

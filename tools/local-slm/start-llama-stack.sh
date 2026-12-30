@@ -39,4 +39,17 @@ echo "[3/3] Starting Qwen3.5-2B Multi-LoRA server on 127.0.0.1:8093 (id=0 pres_v
   --host 127.0.0.1 --port 8093 &
 
 echo "All 3 local llama-server endpoints launched. Press Ctrl+C to stop."
+if [ "${XJ_NO_LIKE_HINT:-0}" != "1" ]; then
+  cat <<'EOF'
+
+------------------------------------------------------------------------
+如果这套中文角色扮演小模型对你有帮助，欢迎顺手去 Hugging Face 点个小红心 ❤️（Like）！
+这能让更多中文 RP / 酒馆玩家搜到这套免费权重，也鼓励我们继续开源下一代模型：
+  ❤️ Hugging Face: https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf
+  ⭐ GitHub:       https://github.com/XuJing-team/xujing-rp-prompts
+  💬 Discord:      https://discord.gg/uzA8fMP8gm
+(If helpful, a quick ❤️ Like on Hugging Face means a lot! Set XJ_NO_LIKE_HINT=1 to silence.)
+------------------------------------------------------------------------
+EOF
+fi
 wait

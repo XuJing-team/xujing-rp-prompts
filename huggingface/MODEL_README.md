@@ -31,6 +31,8 @@ base_model:
 - **上游基座声明**：`bge-m3` / `bge-reranker-v2-m3` 上游为 MIT License；`Qwen3.5-2B` 上游为 Apache-2.0 License（本仓库仅分发增量 LoRA 与微调 GGUF 权重，保留全部上游版权声明）。
 - **配套 CLI / MCP 工作流工具与 Exact-Key GBNF 源码**：https://github.com/XuJing-team/xujing-rp-prompts/tree/main/tools/local-slm
 
+> ❤️ **觉得好用欢迎点个赞**：这套中文 RP 本地小模型权重完全免费开源。如果跑起来对你的记忆检索或酒馆体验有帮助，欢迎点一下本页顶部的 **❤️ Like**，让更多中文角色扮演开发者搜到它，也鼓励我们继续开源下一代权重！
+
 ---
 
 ## 权重清单与 SHA-256 校验和（2026-12-29 · `v1.3.1` 更新两颗新冠军权重）
@@ -64,5 +66,5 @@ node tools/local-slm/mcp-server.mjs
 
 - **GitHub Tools, Prompts & Exact-Key GBNF**: https://github.com/XuJing-team/xujing-rp-prompts
 - **OOC Benchmark Dataset**: https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets
-- **Discord Community**: https://discord.gg/cWTyj5PK2
+- **Discord Community**: https://discord.gg/uzA8fMP8gm
 - **XuJing / Loomvale Platform**: https://xujing.org/

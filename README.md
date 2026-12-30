@@ -11,7 +11,7 @@
 <p align="center">
   <b>Model-Specific SillyTavern Presets · Prefix-Cache Layout · OOC Eval Suite · XuJing / Loomvale Devlogs</b><br />
   <a href="https://xujing.org/">叙境 / Loomvale 官网</a> ·
-  <a href="https://discord.gg/cWTyj5PK2">Discord 社区</a> ·
+  <a href="https://discord.gg/uzA8fMP8gm">Discord 社区</a> ·
   <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face</a> ·
   <a href="./UPDATES.md">更新日志 (v5.3.8)</a> ·
   <a href="./tools/local-slm/README.md">本地小模型工具箱 (GGUF + MCP)</a> ·

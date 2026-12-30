@@ -81,7 +81,7 @@
       "theme": "Day 7 周末互动：Hugging Face 多轮 OOC 评测集邀社区跑分吐槽",
       "image": "assets/drip-day1-antislop.png",
       "twitter": "coding leaderboards tell you almost nothing about whether a model stays in character after 15 turns of friction.\n\nwe put our synthetic multi-turn OOC benchmark up on Hugging Face with Parquet preview so you can stress-test your favorite RP models yourself. which one held up best?",
-      "twitterSelfReply": "dataset on Hugging Face: https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets | Discord: https://discord.gg/cWTyj5PK2",
+      "twitterSelfReply": "dataset on Hugging Face: https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets | Discord: https://discord.gg/uzA8fMP8gm",
       "threads": "every week a new model tops a math benchmark and still forgets its own personality by turn 12 of an actual scene.\n\nwe uploaded our synthetic multi-turn OOC benchmark cards to Hugging Face (Parquet preview works right in browser) if you want to stress-test whatever model you're running this weekend.\n\ngenuinely curious: which model feels the least robotic for fiction right now?",
       "instagram": "a model can ace every coding benchmark and still break character ten minutes into a story.\n\nwe put our open-source multi-turn OOC benchmark dataset and model presets on Hugging Face & GitHub so writers and devs can test persona consistency directly.\n\nlink in bio for the dataset and our Discord.\n\n#OpenSource #HuggingFace #Loomvale #IndieDev #InteractiveFiction"
     },

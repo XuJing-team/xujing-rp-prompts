@@ -17,7 +17,7 @@ This repository contains static prompt modules, SillyTavern JSON presets, zero-d
 
 **请勿直接公开提交 Issue**，请通过以下私密渠道联系维护团队：
 1. **首选 / Preferred**：在 GitHub 本仓库的 **Security → Advisories → Report a vulnerability** 页面提交私密安全报告（[Private Vulnerability Reporting](https://github.com/XuJing-team/xujing-rp-prompts/security/advisories/new)）。
-2. **备选 / Alternative**：通过 **[叙境官方 Discord 社区](https://discord.gg/cWTyj5PK2)** 私信 `🌸 官方团队` 管理员。
+2. **备选 / Alternative**：通过 **[叙境官方 Discord 社区](https://discord.gg/uzA8fMP8gm)** 私信 `🌸 官方团队` 管理员。
 
 我们通常会在 **48 小时内** 确认收到并跟进修复。
 
