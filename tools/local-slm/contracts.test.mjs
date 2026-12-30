@@ -9,6 +9,7 @@ import {
   consolidateRpMemories,
 } from "./contracts.mjs";
 import { handleRpcRequest } from "./mcp-server.mjs";
+import { getBrowserOpenCommand, resolveSupportTarget } from "./cli.mjs";
 
 test("buildPresentationExactKeyGrammar generates exact unit sequence GBNF", () => {
   const units = splitTextToUnits("他把伞靠在门边。「今晚雨停了。」我心里松了口气。");
@@ -74,4 +75,25 @@ test("MCP server lists all 4 tools and executes segment & consolidate against mo
   });
   assert.equal(cons.ok, true);
   assert.equal(cons.decision.canonical, "m2");
+});
+
+test("CLI support command resolves allowlisted URLs and cross-platform browser openers", () => {
+  const def = resolveSupportTarget([]);
+  assert.equal(def.target, "hf");
+  assert.equal(def.url, "https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf");
+  assert.equal(def.dryRun, false);
+
+  const gh = resolveSupportTarget(["github", "--dry-run"]);
+  assert.equal(gh.target, "github");
+  assert.equal(gh.dryRun, true);
+  assert.equal(gh.url, "https://github.com/XuJing-team/xujing-rp-prompts");
+
+  assert.throws(() => resolveSupportTarget(["https://evil.example"]), /Unknown support target/);
+
+  assert.deepEqual(getBrowserOpenCommand(def.url, "win32"), {
+    bin: "rundll32",
+    args: ["url.dll,FileProtocolHandler", def.url],
+  });
+  assert.deepEqual(getBrowserOpenCommand(def.url, "darwin"), { bin: "open", args: [def.url] });
+  assert.deepEqual(getBrowserOpenCommand(def.url, "linux"), { bin: "xdg-open", args: [def.url] });
 });

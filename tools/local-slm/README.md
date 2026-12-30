@@ -65,4 +65,7 @@ node tools/local-slm/cli.mjs gbnf "他把伞靠在门边。「今晚雨停了。
 # 调用本地 llama-server 执行分段 / 精排 / 向量化
 node tools/local-slm/cli.mjs segment "他放下杯子。「今晚不下雨了。」"
 node tools/local-slm/cli.mjs rerank "他喜欢喝什么" "不爱喝美式，只喝少糖拿铁" "昨天去了海边"
+
+# 觉得好用？一键用系统默认浏览器打开 Hugging Face 模型页点个 ❤️ Like（也支持 github / discord）
+node tools/local-slm/cli.mjs support
 ```
