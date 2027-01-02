@@ -28,7 +28,7 @@ function scanSecrets(dir) {
       const full = path.join(cur, entry.name);
       if (entry.isDirectory()) {
         walk(full);
-      } else if (/\.(md|json|jsonl|mjs|yml|yaml|txt)$/i.test(entry.name) && !IGNORE_FILES.has(entry.name)) {
+      } else if (/\.(md|json|jsonl|mjs|yml|yaml|txt|sh)$/i.test(entry.name) && !IGNORE_FILES.has(entry.name)) {
         const text = fs.readFileSync(full, "utf8");
         for (const rule of SECRET_PATTERNS) {
           if (rule.regex.test(text)) {
@@ -50,6 +50,7 @@ function verifyMirror(dir) {
     "UPDATES.md",
     "benchmark-cards.jsonl",
     "check-reply.mjs",
+    "check-worldbook.mjs",
     "presets/xujing-gemini-3-flash-static.json",
     "presets/xujing-deepseek-v3-static.json",
     "presets/xujing-glm-5-flash-static.json",

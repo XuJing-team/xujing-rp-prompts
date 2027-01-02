@@ -86,7 +86,7 @@ async function main() {
       "Commands:",
       "  gbnf <text>                        Offline: split text into units and print Exact-Key GBNF grammar",
       "  segment <text>                     Call local lora_q35_pres_v2 (XJ_SLM_URL, default :8093)",
-      "  rerank <query> <doc1> <doc2> ...   Call local bge-reranker-xj-v2 (XJ_RERANK_URL, default :8092)",
+      "  rerank [--drop-below=-5.1] <q> <d1> [d2 ...]  Call local bge-reranker-xj-v3 (XJ_RERANK_URL, default :8092)",
       "  embed <text1> [text2 ...]          Call local bge-m3-xj-v1 (XJ_EMBED_URL, default :8090)",
       "  support [hf|github|discord]        Open project page in your default browser to leave a Like / Star",
       "",
@@ -125,8 +125,23 @@ async function main() {
     return;
   }
   if (cmd === "rerank") {
-    const [query, ...documents] = rest;
-    const out = await rerankRpMemories({ query, documents });
+    let dropBelowScore;
+    const positional = [];
+    for (const arg of rest) {
+      if (arg.startsWith("--drop-below=")) {
+        const rawVal = arg.slice("--drop-below=".length).trim();
+        const val = Number(rawVal);
+        if (!rawVal || !Number.isFinite(val)) throw new Error(`Invalid --drop-below value: ${arg}`);
+        dropBelowScore = val;
+      } else {
+        positional.push(arg);
+      }
+    }
+    const [query, ...documents] = positional;
+    if (!query || documents.length === 0) {
+      throw new Error("Usage: rerank [--drop-below=-5.1] <query> <doc1> [doc2 ...]");
+    }
+    const out = await rerankRpMemories({ query, documents, dropBelowScore });
     console.log(JSON.stringify(out, null, 2));
     maybePrintLikeHint();
     return;

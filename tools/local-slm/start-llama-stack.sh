@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Launch all 3 local llama-server endpoints for the XuJing RP SLM Suite:
 #   :8090 -> bge-m3-xj-v1-Q8_0.gguf        (RP Memory Embedding, ~605 MB)
-#   :8092 -> bge-reranker-xj-v2-Q8_0.gguf  (RP Memory Reranker v2 Model Soup, ~606 MB)
+#   :8092 -> bge-reranker-xj-v3-Q8_0.gguf  (RP Memory Reranker v3 Multi-Candidate Champion, ~606 MB)
 #   :8093 -> Qwen3.5-2B + 2 LoRAs          (id=0 pres_v2, id=1 cons_r4, ~1.25 GB)
 #
 # Prereqs:
@@ -12,6 +12,7 @@
 set -euo pipefail
 MODEL_DIR="${MODEL_DIR:-./models}"
 LLAMA_BIN="${LLAMA_BIN:-llama-server}"
+RERANK_MODEL="${RERANK_MODEL:-bge-reranker-xj-v3-Q8_0.gguf}"
 
 echo "[1/3] Starting bge-m3-xj-v1 embedding server on 127.0.0.1:8090 ..."
 "$LLAMA_BIN" \
@@ -20,9 +21,9 @@ echo "[1/3] Starting bge-m3-xj-v1 embedding server on 127.0.0.1:8090 ..."
   -ngl 99 -c 8192 -np 4 -b 2048 -ub 2048 --cache-ram 0 -fa on \
   --host 127.0.0.1 --port 8090 &
 
-echo "[2/3] Starting bge-reranker-xj-v2 rerank server on 127.0.0.1:8092 ..."
+echo "[2/3] Starting ${RERANK_MODEL} rerank server on 127.0.0.1:8092 ..."
 "$LLAMA_BIN" \
-  -m "$MODEL_DIR/bge-reranker-xj-v2-Q8_0.gguf" \
+  -m "$MODEL_DIR/$RERANK_MODEL" \
   --reranking --pooling rank \
   -ngl 99 -c 4096 -np 4 -b 1024 -ub 1024 --cache-ram 0 -fa on \
   --host 127.0.0.1 --port 8092 &

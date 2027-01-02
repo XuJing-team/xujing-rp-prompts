@@ -7,9 +7,9 @@
 | 模型文件（Hugging Face） | 大小 | 基座 & 形态 | 解决什么问题 | 实测表现（Apple M4） |
 | :--- | ---: | :--- | :--- | :--- |
 | `bge-m3-xj-v1-Q8_0.gguf` | `605 MB` | BGE-M3 微调 GGUF | 中文剧情/角色扮演长期记忆向量化 | 短句 `23–26 ms` / 长句 `134 ms` |
-| `bge-reranker-xj-v2-Q8_0.gguf` *(NEW)* | `606 MB` | BGE-Reranker-v2-M3 Model Soup | 中文剧情记忆灰区 Top-10 精排（推荐替代 v1） | ROC-AUC `0.575 → 0.790`，噪声拦截 7×，M4 `150.9 ms` |
+| **`bge-reranker-xj-v3-Q8_0.gguf`** *(NEW · v1.4.0)* | `606 MB` | BGE-Reranker-v2-M3 多候选强化 | 中文剧情记忆 Top-10 精排（推荐替代 v1/v2，配 `360` 字裁剪与 `-5.10` 噪声过滤） | Group Top-1 `73.11%`，AUC `0.8191`，低分噪声拦截 `69.84%` |
 | `lora_q35_pres_v2.gguf` | `14 MB` | Qwen3.5-2B F16 LoRA | 将中文 RP 正文无损标注为 `action/dialogue/thought/narration`（配 Exact-Key GBNF） | 100% 合法 JSON，零跳号零早停 |
-| `lora_q35_cons_r4.gguf` *(NEW)* | `14 MB` | Qwen3.5-2B ORPO LoRA | 记忆簇冲突裁决（`canonical / supersede / cancel / distinct / validUntil`） | 难例合规 `82.5% → 100%`（零旧盖新），取代 F1 `0.219 → 0.538` |
+| `lora_q35_cons_r4.gguf` | `14 MB` | Qwen3.5-2B ORPO LoRA | 记忆簇冲突裁决（`canonical / supersede / cancel / distinct / validUntil` + 跨月进位容错） | 难例合规 `100%`（零旧盖新），取代 F1 `0.538` |
 
 - **权重下载（Hugging Face）**：https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf（觉得好用欢迎在页面顶部点个 **❤️ Like** 支持开源！）
 
@@ -25,7 +25,7 @@ bash tools/local-slm/start-llama-stack.sh
 
 即可在本地暴露 3 个 OpenAI 兼容回环端口：
 - `127.0.0.1:8090` — Embedding（`bge-m3-xj-v1`）
-- `127.0.0.1:8092` — Reranker（`bge-reranker-xj-v2`）
+- `127.0.0.1:8092` — Reranker（默认 `bge-reranker-xj-v3`，可用 `RERANK_MODEL=...` 切换）
 - `127.0.0.1:8093` — Multi-LoRA SLM（`id=0` 分段标注、`id=1` 记忆合并裁决）
 
 > 一键启动后终端会附带一条 Hugging Face 点赞与社区链接提醒，如需静默可设环境变量 `XJ_NO_LIKE_HINT=1`。
@@ -62,9 +62,9 @@ bash tools/local-slm/start-llama-stack.sh
 # 离线查看文本切分与 Exact-Key GBNF 语法（无需启动模型）
 node tools/local-slm/cli.mjs gbnf "他把伞靠在门边。「今晚雨停了。」我心里松了口气。"
 
-# 调用本地 llama-server 执行分段 / 精排 / 向量化
+# 调用本地 llama-server 执行分段 / 精排（支持 --drop-below=-5.1 过滤噪声）/ 向量化
 node tools/local-slm/cli.mjs segment "他放下杯子。「今晚不下雨了。」"
-node tools/local-slm/cli.mjs rerank "他喜欢喝什么" "不爱喝美式，只喝少糖拿铁" "昨天去了海边"
+node tools/local-slm/cli.mjs rerank --drop-below=-5.1 "他喜欢喝什么" "不爱喝美式，只喝少糖拿铁" "昨天去了海边"
 
 # 觉得好用？一键用系统默认浏览器打开 Hugging Face 模型页点个 ❤️ Like（也支持 github / discord）
 node tools/local-slm/cli.mjs support

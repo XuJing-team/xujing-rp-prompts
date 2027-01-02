@@ -42,10 +42,12 @@ configs:
    - 争执不甩锅底线（测角色自己失约后会不会倒打一耙）
 2. **`presets/*.json`**：按 **Gemini 3 Flash / DeepSeek V3 / GLM 5.x Flash / Grok 4.x** 各自脾气拆开的 4 套 SillyTavern 预设（`v1.2.0` 已将 Grok 4.x 回调至实测最稳的 `0.82 / 0.92` 零 penalty，新增「卡权优先·话少/留白卡适配」可选模块，默认放宽 `128k–200k` 上下文与 `16,384` 单轮上限，兼容状态栏卡片）。
 3. **`check-reply.mjs`**：零依赖 Node.js 质检脚本（`v1.2.0` 升级版），本地跑一遍就能查出高频 AI 味套词、被动干等收尾、同轮对白指令自相矛盾、跨轮换词复演与 3 轮道具循环。
-4. **`UPDATES.md`**：最新已更新至 **`v1.2.0`（2026-12-25）**，记录 Grok 4.x 长对话温度回调、卡权优先规则、升级版离线质检器及叙境 / Loomvale 三语与酒馆卡直导演进。
+4. **`check-worldbook.mjs`**：零依赖酒馆世界书体检与 0ms 试触发模拟器（`v1.4.0` 新增），自动识别「关键词：」脏前缀、中文顿号/分号/斜杠打包词、问句/过泛/偏长死词，并支持 NFKC 全半角归一化与受控 1 层递归联动预览。
+5. **`UPDATES.md`**：最新已同步至 **`v5.4.7`（2027-01-02）** 与开源工具箱 **`v1.4.0`**，记录世界书引擎、文游模拟器、本地小模型与全端更新随手记。
 
 ## Links
 
 - **Official Site (Web / Android / iOS)**: https://xujing.org/
+- **Local GGUF Model Suite (`bge-reranker-xj-v3` / `lora_q35_cons_r4`)**: https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf
 - **GitHub Repo**: https://github.com/XuJing-team/xujing-rp-prompts
 - **Discord Community**: https://discord.gg/uzA8fMP8gm

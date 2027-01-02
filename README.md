@@ -13,8 +13,9 @@
   <a href="https://xujing.org/">叙境 / Loomvale 官网</a> ·
   <a href="https://discord.gg/uzA8fMP8gm">Discord 社区</a> ·
   <a href="https://huggingface.co/datasets/xujing-team/xujing-rp-benchmark-presets">Hugging Face</a> ·
-  <a href="./UPDATES.md">更新日志 (v5.3.8)</a> ·
+  <a href="./UPDATES.md">更新日志 (v5.4.7)</a> ·
   <a href="./tools/local-slm/README.md">本地小模型工具箱 (GGUF + MCP)</a> ·
+  <a href="./eval/check-worldbook.mjs">世界书体检器</a> ·
   <a href="./docs/model-quirks.md">各模型踩坑笔记</a> ·
   <a href="./modules/06-prefix-cache-layout.md">前缀缓存排布</a>
 </p>
@@ -34,15 +35,14 @@
 
 ---
 
-## 最近干了什么（2026-12-29 · `v1.3.1` 更新两颗新冠军 GGUF 权重）
+## 最近干了什么（2027-01-02 · `v1.4.0` 上线 `bge-reranker-xj-v3` 权重 + 酒馆世界书体检工具）
 
-> 完整记录在 [UPDATES.md](./UPDATES.md) · 工具使用手册见 [tools/local-slm/README.md](./tools/local-slm/README.md)
+> 完整记录在 [UPDATES.md](./UPDATES.md)（已同步至 `v5.4.7`）· 本地小模型手册见 [tools/local-slm/README.md](./tools/local-slm/README.md)
 
-- **两颗核心本地小模型权重换代升级（Hugging Face · `MITNC-1.0`）**：在 **[xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)** 新增两份最新自进化微调权重：
-  - **`bge-reranker-xj-v2-Q8_0.gguf`**（606 MB，Model Soup）：ROC-AUC 由 `0.5751` 飙升至 **`0.7901`**（原生底座 `0.5139`），噪声拦截率 7×（`4% → 28%`），M4 `P50` 降至 `150.9ms`；
-  - **`lora_q35_cons_r4.gguf`**（14 MB，单阶段 ORPO）：难例集记忆合并合规率由 `82.5%` 升至 **`100%`**（零旧记忆盖新记忆），难例取代 F1 翻倍以上（`0.219 → 0.538`）。
-- **零依赖 CLI + 标准 MCP Server（[tools/local-slm/](./tools/local-slm/README.md)）**：启动脚本已默认指向 `v2` 精排与 `r4` 合并 LoRA，内置 Exact-Key GBNF 语法生成器与防老盖新校验器。
-- **Grok 4.x 采样修正 & 质检脚本升级（`v1.2.0`）**：Grok 4.x 回调至 `0.82 / 0.92` 零 penalty；新增「卡权优先·话少/留白卡适配」可选开关；`eval/check-reply.mjs` 支持同轮自相矛盾与跨 3 轮道具循环检测。
+- **新一代中文 RP 记忆精排冠军权重 `bge-reranker-xj-v3-Q8_0.gguf`（Hugging Face · `MITNC-1.0`）**：已上传至 **[xujing-team/xujing-rp-slm-suite-gguf](https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf)**（606 MB，R4 多候选强化版），Group Top-1 `70.59% → 73.11%`、NDCG@3 `0.8571 → 0.8683`、OLD_HOLDOUT AUC `0.7901 → 0.8191`、低分噪声拦截 `62.5% → 69.84%`。
+- **`tools/local-slm/` 工具包升级 `v1.4.0`**：默认切至 `bge-reranker-xj-v3`，同步线上实测的 **360 字防超时裁剪护栏**、可选 **`--drop-below=-5.1` 噪声截断**、记忆合并 `validUntil` 跨月/跨日进位容错，以及人工快捷打开主页的 `cli.mjs support`。
+- **新增零依赖酒馆世界书体检 & 0ms 试触发工具（`eval/check-worldbook.mjs`）**：直接读取 SillyTavern / Tavo World Info JSON，自动揪出「关键词：」脏前缀、顿号/分号/斜杠打包词、问句/过泛/偏长死词与常驻超预算问题，并本地模拟 NFKC 全半角归一化 + 1 层受控递归联动命中。
+- **产品日志同步至 `v5.4.7`**：补齐 `v5.3.9 → v5.4.7` 共 9 个版本的更新随手记（世界书触发引擎、文游模拟器、后台静默增量预下载、国内 200M 媒体加速等）。
 
 ---
 
@@ -85,6 +85,9 @@ npm run build:presets
 # 测一遍中文 RP AI 味 / 被动收尾 / 复读率
 npm run eval:sample
 
+# 体验酒馆世界书体检 + 0ms 试触发模拟（含脏词拆词与 1 层递归联动）
+npm run worldbook:sample
+
 # 试跑脏开场白清洗（清掉 <START> / 角色名: / *星号*）
 npm run sanitize:sample
 
@@ -93,10 +96,11 @@ npm test
 npm run verify
 ```
 
-拿任意一段回复文本直接体检：
+拿任意一段回复文本或酒馆世界书 JSON 直接体检：
 
 ```bash
 node eval/check-reply.mjs ./your-reply.txt
+node eval/check-worldbook.mjs ./your-lorebook.json --query "今晚去黑市买药水"
 ```
 
 ---
@@ -110,7 +114,7 @@ After hundreds of long-session tests across Gemini, DeepSeek, GLM, and Grok, one
 - **Subtraction for Gemini & Grok**: Long negative ban lists flatten Gemini's natural rhythm and trigger the "pink elephant" effect on Grok 4.x. We split out a short persona-first contract for Gemini and a zero-ban-word serialized profile for Grok (plus a small script to strip `<START>` / `*asterisks*` from messy greetings).
 - **Grounded phrasing for DeepSeek & GLM**: Concrete physical actions, gaze, and spoken dialogue beat abstract "do not" lists—cutting down repetitive clichés, fragmented short lines, and mechanical apologies.
 - **Prefix-cache layout (`0%` → `99%+`)**: Keeping static rules byte-identical in `system[0]` and placing short turn-level context in the latest `user` message keeps long sessions fast and cheap.
-- **What's new in Loomvale `v4.9.10` (Dec 2026)**: Full English / Traditional Chinese / Simplified Chinese UI, 800+ literary English & Traditional Chinese public characters/Worlds, seamless cross-language chat, and 1-click import for **SillyTavern PNG V2 / CCv3 cards (with embedded lorebooks)** straight on mobile & web.
+- **What's new in `v1.4.0` / Loomvale `v5.4.7` (Jan 2027)**: Upgraded local GGUF toolkit with **`bge-reranker-xj-v3-Q8_0.gguf`** (`Group Top-1 73.11%`, `AUC 0.8191`, `360`-char cross-encoder guard, `-5.10` noise floor) + zero-dependency SillyTavern/Tavo worldbook auditor & 0ms trigger simulator (`eval/check-worldbook.mjs`), alongside full English / Traditional Chinese / Simplified Chinese UI and 1-click SillyTavern PNG V2 / CCv3 import.
 
 If you'd rather skip local setup and try long-term memory graphs, character Moments feeds, custom chat themes, and native iOS/Android apps out of the box, visit **[https://xujing.org/](https://xujing.org/)**.
 

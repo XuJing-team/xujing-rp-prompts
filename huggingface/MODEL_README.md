@@ -35,15 +35,16 @@ base_model:
 
 ---
 
-## 权重清单与 SHA-256 校验和（2026-12-29 · `v1.3.1` 更新两颗新冠军权重）
+## 权重清单与 SHA-256 校验和（2027-01-02 · `v1.4.0` 上线新一代多候选精排冠军 `bge-reranker-xj-v3`）
 
 | 文件名 | 体积 | 底座模型 | 用途与实测指标 | SHA-256 |
 | :--- | ---: | :--- | :--- | :--- |
-| **`bge-reranker-xj-v2-Q8_0.gguf`** *(推荐 · NEW)* | `606 MB` | `BAAI/bge-reranker-v2-m3` | 中文剧情记忆精排（零训练 Model Soup）：**ROC-AUC `0.7901`**（原生 `0.5139` / v1 `0.5751`），PR-AUC(neg) 3× (`0.4479`)，噪声拦截 7× (`28%`)，M4 `P50 150.9ms` | `e66fb18ba215e25e201c9878f9402069ae4b5d77a995f00681195e2776e8209b` |
-| **`lora_q35_cons_r4.gguf`** *(推荐 · NEW)* | `14 MB` | `Qwen3.5-2B` | 记忆合并/去重裁决 LoRA（单阶段 ORPO）：难例合规 **`100%`**（零旧盖新、零期限误标），难例取代 F1 **`0.538`**（v1 `0.219`），基础集 F1 `0.667` | `78fc9bd0d7c2f2b8cd4b1586c2faea61368c949d920509316e021da5ad9917f1` |
-| `bge-m3-xj-v1-Q8_0.gguf` | `605 MB` | `BAAI/bge-m3` | 中文剧情与角色扮演长期记忆向量化（Metal GPU 短句 `23–26ms`） | `713b017c01f9a5ee5cdec407e05a0c365eb705200172febed987b550d685de90` |
-| `lora_q35_pres_v2.gguf` | `14 MB` | `Qwen3.5-2B` | 中文 RP 正文四分类语义分段标注（`action / dialogue / thought / narration`，配 Exact-Key GBNF 100% 合法 JSON） | `be59cbc73076c21f4f8495fa386b2a65591085a9ec9c1228c0645ce7d9f63da2` |
-| `bge-reranker-xj-v1-Q8_0.gguf` *(旧版归档)* | `606 MB` | `BAAI/bge-reranker-v2-m3` | 初代精排基线（建议直接切换 `v2`） | `61779dd59b9ed12a7c5ae413a17d9dfa980b96fee63a07ea4068c5fe148b035d` |
+| **`bge-reranker-xj-v3-Q8_0.gguf`** *(推荐 · NEW)* | `606 MB` | `BAAI/bge-reranker-v2-m3` | 中文剧情记忆多候选精排（R4 强化版）：**Group Top-1 `70.59% → 73.11%`**、**NDCG@3 `0.8571 → 0.8683`**、**OLD_HOLDOUT AUC `0.7901 → 0.8191`**、**EXAM_A Top1 `94.5% → 95.5%`**、低分噪声拦截 **`62.5% → 69.84%`**（推荐截断阈值 `-5.10`，单条裁剪 `360` 字消除超时毛刺） | `cb09cd2bccec32634064b7f64b4a97894f83032d63f0b567cdfce3325d4ab8f3` |
+| **`lora_q35_cons_r4.gguf`** *(推荐)* | `14 MB` | `Qwen3.5-2B` | 记忆合并/去重裁决 LoRA（单阶段 ORPO）：难例合规 **`100%`**（零旧盖新、零期限误标），难例取代 F1 **`0.538`**（v1 `0.219`），基础集 F1 `0.667` | `78fc9bd0d7c2f2b8cd4b1586c2faea61368c949d920509316e021da5ad9917f1` |
+| **`bge-m3-xj-v1-Q8_0.gguf`** *(推荐)* | `605 MB` | `BAAI/bge-m3` | 中文剧情与角色扮演长期记忆向量化（Metal GPU 短句 `23–26ms`） | `713b017c01f9a5ee5cdec407e05a0c365eb705200172febed987b550d685de90` |
+| **`lora_q35_pres_v2.gguf`** *(推荐)* | `14 MB` | `Qwen3.5-2B` | 中文 RP 正文四分类语义分段标注（`action / dialogue / thought / narration`，配 Exact-Key GBNF 100% 合法 JSON） | `be59cbc73076c21f4f8495fa386b2a65591085a9ec9c1228c0645ce7d9f63da2` |
+| `bge-reranker-xj-v2-Q8_0.gguf` *(上一代归档)* | `606 MB` | `BAAI/bge-reranker-v2-m3` | v2 Model Soup 精排（AUC `0.7901`，建议直接切换 `v3`） | `e66fb18ba215e25e201c9878f9402069ae4b5d77a995f00681195e2776e8209b` |
+| `bge-reranker-xj-v1-Q8_0.gguf` *(旧版归档)* | `606 MB` | `BAAI/bge-reranker-v2-m3` | 初代精排基线（建议直接切换 `v3`） | `61779dd59b9ed12a7c5ae413a17d9dfa980b96fee63a07ea4068c5fe148b035d` |
 | `lora_q35_cons_v1.gguf` *(旧版归档)* | `14 MB` | `Qwen3.5-2B` | 初代合并裁决 LoRA（建议直接切换 `r4`） | `9bdb37d95c217046f26a23bffc48deea134c2365d41a433eede12fc666a638e9` |
 
 ---

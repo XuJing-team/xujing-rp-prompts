@@ -5,11 +5,13 @@
  *
  * Exposes 4 local llama-server backed tools to any MCP-compatible host/workflow:
  *   - rp_embed_text        (bge-m3-xj-v1)
- *   - rp_rerank_memories   (bge-reranker-xj-v2)
+ *   - rp_rerank_memories   (bge-reranker-xj-v3)
  *   - rp_segment_reply     (lora_q35_pres_v2 + Exact-Key GBNF)
  *   - rp_consolidate_mems  (lora_q35_cons_r4 + deterministic temporal validator)
  */
+import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 import {
   consolidateRpMemories,
   embedRpText,
@@ -31,13 +33,15 @@ const TOOLS = [
   },
   {
     name: "rp_rerank_memories",
-    description: "Rerank candidate roleplay memories against the current turn query using local bge-reranker-xj-v2 GGUF.",
+    description: "Rerank candidate roleplay memories against the current turn query using local bge-reranker-xj-v3 GGUF (auto-truncates docs to 360 chars by default to prevent O(L^2) latency spikes).",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Current turn query or dialogue context." },
         documents: { type: "array", items: { type: "string" }, description: "Candidate memory strings." },
         topN: { type: "number", description: "Max results to return (default 8)." },
+        maxDocChars: { type: "number", description: "Per-doc truncation cap before cross-encoder scoring (default 360; 0 disables)." },
+        dropBelowScore: { type: "number", description: "Optional noise floor; recommended -5.10 for bge-reranker-xj-v3." },
       },
       required: ["query", "documents"],
     },
@@ -87,7 +91,13 @@ function send(msg) {
 }
 
 export async function handleRpcRequest(req, deps = {}) {
-  const { id, method, params } = req;
+  const hasId = req != null && typeof req === "object" && Object.prototype.hasOwnProperty.call(req, "id") && req.id !== undefined;
+  const { id, method, params } = req || {};
+  // JSON-RPC 2.0: notifications (messages without `id`) must never receive a response
+  if (!hasId) return null;
+  if (method === "ping") {
+    return { jsonrpc: "2.0", id, result: {} };
+  }
   if (method === "initialize") {
     return {
       jsonrpc: "2.0",
@@ -95,11 +105,10 @@ export async function handleRpcRequest(req, deps = {}) {
       result: {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "xujing-local-rp-slm", version: "1.3.2" },
+        serverInfo: { name: "xujing-local-rp-slm", version: "1.4.0" },
       },
     };
   }
-  if (method === "notifications/initialized") return null;
   if (method === "tools/list") {
     return { jsonrpc: "2.0", id, result: { tools: TOOLS } };
   }
@@ -112,7 +121,14 @@ export async function handleRpcRequest(req, deps = {}) {
       if (name === "rp_embed_text") {
         data = await embedRpText({ texts: args.texts, fetchFn });
       } else if (name === "rp_rerank_memories") {
-        data = await rerankRpMemories({ query: args.query, documents: args.documents, topN: args.topN ?? 8, fetchFn });
+        data = await rerankRpMemories({
+          query: args.query,
+          documents: args.documents,
+          topN: args.topN ?? 8,
+          maxDocChars: args.maxDocChars,
+          dropBelowScore: args.dropBelowScore,
+          fetchFn,
+        });
       } else if (name === "rp_segment_reply") {
         data = await segmentRpReply({
           text: args.text,
@@ -144,7 +160,10 @@ export async function handleRpcRequest(req, deps = {}) {
   return { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } };
 }
 
-if (process.argv[1] && process.argv[1].endsWith("mcp-server.mjs")) {
+const isEntrypoint =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntrypoint) {
   if (process.env.XJ_NO_LIKE_HINT !== "1") {
     console.error(
       "[xujing-local-rp-slm] Ready (MITNC-1.0). Helpful? Leave a ❤️ Like on Hugging Face: https://huggingface.co/xujing-team/xujing-rp-slm-suite-gguf"

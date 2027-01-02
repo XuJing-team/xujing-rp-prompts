@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildPresentationExactKeyGrammar,
+  normalizeConsolidationIsoTimestamp,
   parsePresentationAdjudication,
+  rerankRpMemories,
   splitTextToUnits,
   validateConsolidationDecision,
   segmentRpReply,
@@ -75,6 +77,97 @@ test("MCP server lists all 4 tools and executes segment & consolidate against mo
   });
   assert.equal(cons.ok, true);
   assert.equal(cons.decision.canonical, "m2");
+});
+
+test("normalizeConsolidationIsoTimestamp fixes minor SLM calendar carry-overs and rejects bogus dates", () => {
+  assert.equal(
+    normalizeConsolidationIsoTimestamp("2026-12-32T12:00:00Z")?.iso,
+    "2027-01-01T12:00:00.000Z",
+  );
+  assert.equal(
+    normalizeConsolidationIsoTimestamp("2027-01-02T24:12:06.284Z")?.iso,
+    "2027-01-03T00:12:06.284Z",
+  );
+  assert.equal(normalizeConsolidationIsoTimestamp("2026-12-99T00:00:00Z"), null);
+  assert.equal(normalizeConsolidationIsoTimestamp("2026-02-35T00:00:00Z"), null);
+  assert.equal(normalizeConsolidationIsoTimestamp("2026-13-35T36:00:00Z"), null);
+  assert.equal(normalizeConsolidationIsoTimestamp("2026-12-31T12:00:00+14:59"), null);
+  assert.equal(normalizeConsolidationIsoTimestamp("2026-12-31T12:00:00+14:00")?.iso, "2026-12-30T22:00:00.000Z");
+  assert.equal(normalizeConsolidationIsoTimestamp("not-a-date"), null);
+
+  const members = [
+    { ref: "m1", createdAt: "2026-12-31T10:00:00Z", content: "明晚去吃火锅" },
+  ];
+  const ok = validateConsolidationDecision(
+    '{"reasoning":"有明确时间","distinct":["m1"],"validUntil":{"m1":"2026-12-32T12:00:00Z"}}',
+    members,
+  );
+  assert.equal(ok.ok, true);
+  assert.equal(ok.decision.validUntil.m1, "2027-01-01T12:00:00.000Z");
+
+  const badType = validateConsolidationDecision('{"supersede":{}}', members);
+  assert.equal(badType.ok, false);
+  assert.equal(badType.reason, "invalid_decision_field_type");
+
+  const bad = validateConsolidationDecision(
+    '{"reasoning":"坏日期","distinct":["m1"],"validUntil":{"m1":"2026-12-99T00:00:00Z"}}',
+    members,
+  );
+  assert.equal(bad.ok, false);
+  assert.equal(bad.reason, "invalid_valid_until_timestamp");
+});
+
+test("rerankRpMemories validates inputs, short-circuits empty docs, truncates to 360 chars, and filters dropBelowScore", async () => {
+  let called = 0;
+  const emptyRes = await rerankRpMemories({
+    query: "q",
+    documents: [],
+    fetchFn: async () => {
+      called += 1;
+      throw new Error("should not fetch");
+    },
+  });
+  assert.deepEqual(emptyRes, []);
+  assert.equal(called, 0);
+
+  await assert.rejects(() => rerankRpMemories({ query: "q", documents: ["a"], topN: Number.NaN }), RangeError);
+  await assert.rejects(() => rerankRpMemories({ query: "q", documents: ["a"], maxDocChars: -10 }), RangeError);
+  await assert.rejects(() => rerankRpMemories({ query: "q", documents: ["a"], dropBelowScore: Number.NaN }), RangeError);
+
+  const longDoc = "长记忆内容".repeat(120);
+  let capturedBody = null;
+  const out = await rerankRpMemories({
+    query: "喜欢喝什么",
+    documents: [longDoc, "无关噪声"],
+    dropBelowScore: -5.1,
+    fetchFn: async (_url, init) => {
+      capturedBody = JSON.parse(init.body);
+      return new Response(
+        JSON.stringify({
+          results: [
+            { index: 0, relevance_score: 2.35 },
+            { index: 1, relevance_score: -6.4 },
+          ],
+        }),
+        { status: 200 },
+      );
+    },
+  });
+  assert.equal(capturedBody.model, "bge-reranker-xj-v3");
+  assert.equal(capturedBody.documents[0].length, 360);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].index, 0);
+  assert.equal(out[0].document, longDoc);
+});
+
+test("MCP server ignores JSON-RPC notifications without id and responds to ping", async () => {
+  assert.equal(await handleRpcRequest({ jsonrpc: "2.0", method: "notifications/cancelled" }), null);
+  assert.equal(await handleRpcRequest({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
+  assert.deepEqual(await handleRpcRequest({ jsonrpc: "2.0", id: 9, method: "ping" }), {
+    jsonrpc: "2.0",
+    id: 9,
+    result: {},
+  });
 });
 
 test("CLI support command resolves allowlisted URLs and cross-platform browser openers", () => {

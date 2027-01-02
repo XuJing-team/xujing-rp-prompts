@@ -119,6 +119,62 @@ export function parsePresentationAdjudication(raw, units) {
   return out;
 }
 
+const CONSOLIDATION_ISO_OVERFLOW_RE =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?(Z|([+-])(\d{2}):(\d{2}))$/;
+
+/**
+ * Deterministically normalizes minor calendar carry-overs produced by small
+ * SLMs in `validUntil` (e.g. `2026-12-32T12:00:00Z` -> `2027-01-01T12:00:00.000Z`,
+ * `2027-01-02T24:12:06Z` -> `2027-01-03T00:12:06.000Z`), while rejecting bogus
+ * non-ISO strings or out-of-range dates.
+ */
+export function normalizeConsolidationIsoTimestamp(rawIso) {
+  if (typeof rawIso !== "string") return null;
+  const trimmed = rawIso.trim();
+  const match = CONSOLIDATION_ISO_OVERFLOW_RE.exec(trimmed);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = match[6] ? Number(match[6]) : 0;
+  const msFrac = match[7] ? Number(match[7].slice(0, 3).padEnd(3, "0")) : 0;
+  const tzToken = match[8];
+
+  if (year < 2000 || year > 2100) return null;
+  if (month < 1 || month > 13) return null;
+  if (minute < 0 || minute > 59) return null;
+  if (second < 0 || second > 59) return null;
+
+  if (month === 13) {
+    // Allow minor year-end month carry-over only (e.g. 2026-13-01..03)
+    if (day < 1 || day > 3 || hour < 0 || hour > 23) return null;
+  } else {
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    if (day < 1 || day > daysInMonth + 3) return null;
+    // Allow +12h day carry-over only on normal in-month days, not stacked onto day overflow
+    const maxHour = day > daysInMonth ? 23 : 36;
+    if (hour < 0 || hour > maxHour) return null;
+  }
+
+  let offsetMs = 0;
+  if (tzToken !== "Z") {
+    const tzSign = match[9] === "-" ? -1 : 1;
+    const tzHour = Number(match[10]);
+    const tzMin = Number(match[11]);
+    if (tzMin < 0 || tzMin > 59) return null;
+    const totalOffsetMin = tzSign * (tzHour * 60 + tzMin);
+    if (totalOffsetMin < -12 * 60 || totalOffsetMin > 14 * 60) return null;
+    offsetMs = totalOffsetMin * 60_000;
+  }
+
+  const ms = Date.UTC(year, month - 1, day, hour, minute, second, msFrac) - offsetMs;
+  if (!Number.isFinite(ms)) return null;
+  return { iso: new Date(ms).toISOString(), ms };
+}
+
 export function validateConsolidationDecision(raw, members) {
   const text = typeof raw === "string" ? raw.trim() : JSON.stringify(raw ?? "");
   const start = text.indexOf("{");
@@ -144,6 +200,15 @@ export function validateConsolidationDecision(raw, members) {
   if (decision.canonical != null && !hasRef(decision.canonical)) {
     return { ok: false, reason: "canonical_not_in_cluster", decision };
   }
+  if (decision.supersede != null && !Array.isArray(decision.supersede)) {
+    return { ok: false, reason: "invalid_decision_field_type", decision };
+  }
+  if (decision.cancel != null && !Array.isArray(decision.cancel)) {
+    return { ok: false, reason: "invalid_decision_field_type", decision };
+  }
+  if (decision.distinct != null && !Array.isArray(decision.distinct)) {
+    return { ok: false, reason: "invalid_decision_field_type", decision };
+  }
   const seen = new Set();
   for (const ref of decision.supersede ?? []) {
     if (!hasRef(ref)) return { ok: false, reason: "ref_not_in_cluster", decision };
@@ -166,6 +231,19 @@ export function validateConsolidationDecision(raw, members) {
     if (byRef.get(item.evidence).ts < byRef.get(item.target).ts) {
       return { ok: false, reason: "cancel_evidence_not_newer", decision };
     }
+  }
+  if (decision.validUntil != null) {
+    if (typeof decision.validUntil !== "object" || Array.isArray(decision.validUntil)) {
+      return { ok: false, reason: "invalid_valid_until_map", decision };
+    }
+    const normalizedValidUntil = {};
+    for (const [ref, rawIso] of Object.entries(decision.validUntil)) {
+      if (!hasRef(ref)) return { ok: false, reason: "valid_until_ref_not_in_cluster", decision };
+      const norm = normalizeConsolidationIsoTimestamp(rawIso);
+      if (!norm) return { ok: false, reason: "invalid_valid_until_timestamp", decision };
+      normalizedValidUntil[ref] = norm.iso;
+    }
+    decision.validUntil = normalizedValidUntil;
   }
   return { ok: true, reason: null, decision };
 }
@@ -195,27 +273,59 @@ export async function embedRpText({
   return (json.data || []).map((row) => row.embedding);
 }
 
+export const DEFAULT_RERANK_MAX_DOC_CHARS = 360;
+export const RECOMMENDED_RERANK_V3_DROP_BELOW_SCORE = -5.1;
+
+function truncateDocForCrossEncoder(doc, maxDocChars) {
+  const text = String(doc ?? "");
+  if (!maxDocChars || maxDocChars <= 0 || text.length <= maxDocChars) return text;
+  return text.slice(0, maxDocChars);
+}
+
 export async function rerankRpMemories({
   query,
   documents,
   topN = 8,
+  maxDocChars = DEFAULT_RERANK_MAX_DOC_CHARS,
+  dropBelowScore = undefined,
   apiUrl = process.env.XJ_RERANK_URL || "http://127.0.0.1:8092/v1/rerank",
   apiKey = process.env.XJ_RERANK_API_KEY || "",
-  model = "bge-reranker-xj-v1",
+  model = "bge-reranker-xj-v3",
   fetchFn = fetch,
 }) {
+  if (!Array.isArray(documents)) {
+    throw new TypeError("documents must be an array of strings.");
+  }
+  if (typeof topN !== "number" || !Number.isFinite(topN)) {
+    throw new RangeError("topN must be a finite number.");
+  }
+  if (typeof maxDocChars !== "number" || !Number.isFinite(maxDocChars) || maxDocChars < 0) {
+    throw new RangeError("maxDocChars must be 0 (disable) or a positive finite number.");
+  }
+  if (dropBelowScore !== undefined && (typeof dropBelowScore !== "number" || !Number.isFinite(dropBelowScore))) {
+    throw new RangeError("dropBelowScore must be a finite number when provided.");
+  }
+  const normalizedTopN = Math.floor(topN);
+  if (documents.length === 0 || normalizedTopN <= 0) {
+    return [];
+  }
+  const trimmedDocs = documents.map((d) => truncateDocForCrossEncoder(d, Math.floor(maxDocChars)));
   const res = await fetchFn(apiUrl, {
     method: "POST",
     headers: authHeaders(apiKey),
-    body: JSON.stringify({ model, query, documents, top_n: Math.min(topN, documents.length) }),
+    body: JSON.stringify({ model, query, documents: trimmedDocs, top_n: Math.min(normalizedTopN, trimmedDocs.length) }),
   });
   if (!res.ok) throw new Error(`Rerank server HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = await res.json();
-  return (json.results || []).map((r) => ({
+  const mapped = (json.results || []).map((r) => ({
     index: r.index,
     score: r.relevance_score,
     document: documents[r.index],
   }));
+  if (dropBelowScore !== undefined) {
+    return mapped.filter((item) => typeof item.score === "number" && item.score >= dropBelowScore);
+  }
+  return mapped;
 }
 
 export async function segmentRpReply({

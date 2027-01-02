@@ -15,6 +15,7 @@ fs.copyFileSync(path.join(rootDir, "LICENSE"), path.join(mirrorDir, "LICENSE"));
 fs.copyFileSync(path.join(rootDir, "UPDATES.md"), path.join(mirrorDir, "UPDATES.md"));
 fs.copyFileSync(path.join(rootDir, "eval", "benchmark-cards.jsonl"), path.join(mirrorDir, "benchmark-cards.jsonl"));
 fs.copyFileSync(path.join(rootDir, "eval", "check-reply.mjs"), path.join(mirrorDir, "check-reply.mjs"));
+fs.copyFileSync(path.join(rootDir, "eval", "check-worldbook.mjs"), path.join(mirrorDir, "check-worldbook.mjs"));
 
 const builtDir = path.join(rootDir, "dist", "sillytavern");
 for (const name of fs.readdirSync(builtDir)) {
